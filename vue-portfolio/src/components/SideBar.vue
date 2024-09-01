@@ -20,49 +20,33 @@ import {
 
 const navigation = computed(() => [
   {
-    name: 'INICIO',
-    children: [
-      { name: 'Inicio', href: '/', icon: HomeIcon, visible: true },
-    ],
-    visible: true
-  },
-  {
     name: 'COMPONENTES BÁSICOS',
     children: [
-      { name: 'Collapses', href: '/collapse', icon: UsersIcon, visible: true },
-      { name: 'Grupos de Usuarios / Roles', href: '/groups', icon: UserGroupIcon, visible: true },
-    ],
-    visible: true
-  },
-  {
-    name: 'PROFESIONALES',
-    children: [
-      { name: 'Todos', href: '/professionals', icon: UserGroupIcon, visible: true },
-      { name: 'Examinadores y Team leaders', href: '/team-leaders', icon: AcademicCapIcon, visible: true },
-      { name: 'Vigilantes y supervisores', href: '/supervisors', icon: EyeIcon, visible: true },
-    ],
-    visible: true
-  },
-  {
-    name: 'COLEGIOS Y FUNDACIONES',
-    children: [
-      { name: 'Colegios', href: '/schools', icon: BuildingLibraryIcon, visible: true },
-      { name: 'Mis exámenes', href: '/own-exams', icon: AcademicCapIcon, visible: true},
-      { name: 'Agrupaciones', href: '/groupings', icon: RectangleGroupIcon, visible: true},
-    ],
-    visible: true
-  },
-  {
-    name: 'ADMINISTRACIÓN',
-    children: [
-      { name: 'Facturas proforma a Colegios', href: '/school-proformas', icon: DocumentTextIcon, visible: true },
-      { name: 'Facturas a Colegios', href: '/school-invoices', icon: DocumentCurrencyEuroIcon, visible: true },
-      { name: 'Costes de Profesionales', href: '/professional-costs', icon: BriefcaseIcon, visible: true },
-      { name: 'Facturas a Profesionales', href: '/professional-invoices', icon: DocumentCurrencyEuroIcon, visible: true },
-    ],
-    visible: true
-  },
+      { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
+      { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
+      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
 
+    ],
+    visible: true
+  },
+  {
+    name: 'COMPONENTES AVANZADOS',
+    children: [
+      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
+      { name: 'Rich editor', href: '/rich editor', icon: UserGroupIcon, visible: true },
+      { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
+    ],
+    visible: true
+  },
+  {
+    name: 'PANELES',
+    children: [
+      { name: 'Panel lateral', href: '/side-panel', icon: BuildingLibraryIcon, visible: true },
+      { name: 'Diálogo de confirmación', href: '/confirm-dialog', icon: AcademicCapIcon, visible: true},
+      { name: 'Wizard', href: '/wizard', icon: RectangleGroupIcon, visible: true},
+    ],
+    visible: true
+  }
 ])
 
 </script>
@@ -70,9 +54,13 @@ const navigation = computed(() => [
 <template>
     <div class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
       <!-- Sidebar component, swap this element with another sidebar if you like -->
-      <div class="flex grow flex-col gap-y-5 bg-gray-800 pb-4 h-full">
-        <div class="flex h-4 shrink-0 items-center pl-6"></div>
+      <div class="flex grow flex-col gap-y-5 bg-blue-950 pb-4 h-full">
         <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" aria-label="Navigation">
+          <div class="py-6">
+            <RouterLink to="/" class="group -mx-2 flex gap-x-3 rounded-l-md p-2 text-sm font-semibold leading-6 text-gray-100 hover:font-bold">
+              <HomeIcon class="h-6 w-6 shrink-0" aria-hidden="true" />Inicio
+            </RouterLink>
+          </div>
           <ul role="list" class="flex flex-1 flex-col gap-y-7"> 
             <template v-for="item in navigation" :key="item.name">
               <li v-if="item.visible">

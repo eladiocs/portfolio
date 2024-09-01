@@ -11,8 +11,8 @@ const router = createRouter({
       component: HomeView
     },
     {
-      path: '/collapse',
-      name: 'collapse',
+      path: '/collapses',
+      name: 'collapses',
       component: CollapseView
     }
   ]
