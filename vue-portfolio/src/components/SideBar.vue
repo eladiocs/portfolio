@@ -20,16 +20,16 @@ import {
 
 const navigation = computed(() => [
   {
-    name: 'PRINCIPAL',
+    name: 'INICIO',
     children: [
       { name: 'Inicio', href: '/', icon: HomeIcon, visible: true },
     ],
     visible: true
   },
   {
-    name: 'USUARIOS',
+    name: 'COMPONENTES BÁSICOS',
     children: [
-      { name: 'Usuarios', href: '/users', icon: UsersIcon, visible: true },
+      { name: 'Collapses', href: '/collapse', icon: UsersIcon, visible: true },
       { name: 'Grupos de Usuarios / Roles', href: '/groups', icon: UserGroupIcon, visible: true },
     ],
     visible: true
