@@ -8,7 +8,8 @@ const route = useRoute()
 
 const routeDisplayNames = computed(() => {  
   return {
-    "collapse": "Tipos de colapsables",
+    "collapses": "Tipos de colapsables",
+    "color-selector": "Selector de color",
   } as Record<string, string>
 })
 
