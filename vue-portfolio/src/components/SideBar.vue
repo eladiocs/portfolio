@@ -33,7 +33,7 @@ const navigation = computed(() => [
     name: 'COMPONENTES AVANZADOS',
     children: [
       { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
-      { name: 'Rich editor', href: '/rich editor', icon: UserGroupIcon, visible: true },
+      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
     ],
     visible: true

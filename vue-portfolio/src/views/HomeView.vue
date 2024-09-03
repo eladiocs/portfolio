@@ -3,5 +3,6 @@
 </script>
 
 <template>
-    <h1 class="font-ADLaM text-lg p-4">Eladio Carmona Sánchez</h1>
+    <h1 class="text-base font-semibold leading-6 text-gray-900">Portfolio</h1>
+    <p class="w-[25rem] mt-6 italic border border-gray-800 rounded-md text-center py-12">CV aquí</p>
 </template>

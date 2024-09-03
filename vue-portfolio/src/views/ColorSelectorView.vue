@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import ColorSelector from '../components/ColorSelector.vue'
 import type { Color } from '@/model/color'
 
-const returnedColor = ref<Color>({ name: 'amber', color:'bg-amber-100', textColor:'text-black' })
+const returnedColor = ref<Color>({ name: 'amber', color:'bg-slate-100', textColor:'text-black' })
 
 </script>
 
@@ -17,8 +17,8 @@ const returnedColor = ref<Color>({ name: 'amber', color:'bg-amber-100', textColo
       <div class="flex-1 bg-white border-r border-y border-gray-800 rounded-r-[1rem] px-6 py-3 overflow-hidden">
         <div class="h-full flex flex-col justify-center">
           <div class="px-2 py-1 overflow-auto">
-            <p class="font-semibold mb-1">Badge name</p>
-            <p class="text-sm">Some description about the badge</p>
+            <p class="font-semibold mb-1">Título de la placa</p>
+            <p class="text-sm">Descripción detallada de la placa.</p>
           </div>
         </div>
       </div>

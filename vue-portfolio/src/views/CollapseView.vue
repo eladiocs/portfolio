@@ -17,7 +17,7 @@ import Collapse from '../components/Collapse.vue'
     </template>
     <template v-slot:body>
       <div class="px-4 pb-4">
-        Este además permite marcar una serie de colapsables de entre una lista.
+        Este además permite marcar el colapsable.
       </div>
     </template>
   </Collapse>

@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb.vue'
 </script>
 
 <template>
-  <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6 bg-slate-500 h-16 pl-6">
+  <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6 bg-amber-200 h-16 pl-6">
     <div class="relative flex flex-1">      
       <Breadcrumb />      
     </div>        

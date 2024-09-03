@@ -28,7 +28,7 @@ const crumbs = computed(() => {
     <ol role="list" class="flex items-center space-x-4">
       <li>
         <div>
-          <router-link to="/" class="text-white">
+          <router-link to="/" class="text-black">
             <HomeIcon class="h-5 w-5 flex-shrink-0" aria-hidden="true" />
             <span class="sr-only">Inicio</span>
           </router-link>
@@ -36,8 +36,8 @@ const crumbs = computed(() => {
       </li>
       <li v-for="(crumb, index) in crumbs" :key="crumb.displayName">
         <div class="flex items-center">
-          <ChevronRightIcon class="h-5 w-5 flex-shrink-0 text-white" aria-hidden="true" />
-          <router-link :id="index === crumbs.length - 1 ? 'currentCrumb' : 'crumb' + index" :to="crumb.href" class="ml-4 font-semibold text-white lg:text-lg" :aria-current="crumb.current ? 'page' : undefined">
+          <ChevronRightIcon class="h-5 w-5 flex-shrink-0 text-black" aria-hidden="true" />
+          <router-link :id="index === crumbs.length - 1 ? 'currentCrumb' : 'crumb' + index" :to="crumb.href" class="ml-4 font-semibold text-black lg:text-lg" :aria-current="crumb.current ? 'page' : undefined">
             {{ crumb.displayName }}
           </router-link>
         </div>
