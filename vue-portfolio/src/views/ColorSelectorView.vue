@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import ColorSelector from '../components/ColorSelector.vue'
 import type { Color } from '@/model/color'
 
-const returnedColor = ref<Color>({ name: 'black', color:'bg-black', textColor:'text-white' })
+const returnedColor = ref<Color>({ name: 'amber', color:'bg-amber-100', textColor:'text-black' })
 
 </script>
 

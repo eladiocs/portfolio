@@ -42,7 +42,7 @@ const navigation = computed(() => [
     name: 'PANELES',
     children: [
       { name: 'Panel lateral', href: '/side-panel', icon: BuildingLibraryIcon, visible: true },
-      { name: 'Diálogo de confirmación', href: '/confirm-dialog', icon: AcademicCapIcon, visible: true},
+      { name: 'Aviso', href: '/warning', icon: AcademicCapIcon, visible: true},
       { name: 'Wizard', href: '/wizard', icon: RectangleGroupIcon, visible: true},
     ],
     visible: true
@@ -54,7 +54,7 @@ const navigation = computed(() => [
 <template>
     <div class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
       <!-- Sidebar component, swap this element with another sidebar if you like -->
-      <div class="flex grow flex-col gap-y-5 bg-blue-950 pb-4 h-full">
+      <div class="flex grow flex-col gap-y-5 bg-sky-950 pb-4 h-full">
         <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" aria-label="Navigation">
           <div class="py-6">
             <RouterLink to="/" class="group -mx-2 flex gap-x-3 rounded-l-md p-2 text-sm font-semibold leading-6 text-gray-100 hover:font-bold">
