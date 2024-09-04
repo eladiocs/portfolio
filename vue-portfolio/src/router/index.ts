@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import CollapseView from '../views/CollapseView.vue'
 import ColorSelectorView from '../views/ColorSelectorView.vue'
+import RichEditorView from '../views/RichEditorView.vue'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +22,11 @@ const router = createRouter({
       path: '/color-selector',
       name: 'colorSelector',
       component: ColorSelectorView
+    },
+    {
+      path: '/rich-editor',
+      name: 'richEditor',
+      component: RichEditorView
     }
   ]
 })

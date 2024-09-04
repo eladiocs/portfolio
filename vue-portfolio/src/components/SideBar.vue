@@ -24,17 +24,16 @@ const navigation = computed(() => [
     children: [
       { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
       { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
-      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
-
+      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
     ],
     visible: true
   },
   {
     name: 'COMPONENTES AVANZADOS',
     children: [
-      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
-      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
+      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
+      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
     ],
     visible: true
   },

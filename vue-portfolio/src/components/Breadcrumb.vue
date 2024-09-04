@@ -10,6 +10,7 @@ const routeDisplayNames = computed(() => {
   return {
     "collapses": "Tipos de colapsables",
     "color-selector": "Selector de color",
+    "rich-editor": "Editor de texto enriquecido",
   } as Record<string, string>
 })
 
