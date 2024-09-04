@@ -1,5 +1,18 @@
 <script setup lang="ts">
 import Collapse from '../components/Collapse.vue'
+import CollapseSwitch from '../components/CollapseSwitch.vue'
+import { ref, computed } from 'vue';
+
+
+const item = ref<any>({selected: false})
+
+function onCollapseType() {
+  return 'success'
+}
+
+function onSwitchChange() {
+  !item.value.selected
+}
 
 </script>
 
@@ -21,4 +34,18 @@ import Collapse from '../components/Collapse.vue'
       </div>
     </template>
   </Collapse>
+  <CollapseSwitch class="mt-6" title="Colapsable con switch" :editable="false" :type="onCollapseType()" v-model:enabled="item.selected" @onSwitchChange="onSwitchChange()">
+    <template v-slot:body>
+      <div class="px-4 py-4">
+        Este es un colapsable temático de estados con un switch de activación.
+        <div class="w-[10rem]">
+          <select id="location" name="location" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+            <option>United States</option>
+            <option selected>Canada</option>
+            <option>Mexico</option>
+          </select>
+        </div>
+      </div>
+    </template>
+  </CollapseSwitch>
 </template>
