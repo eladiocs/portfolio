@@ -45,4 +45,8 @@ const editorOptions = {
 :deep(.ql-container.ql-snow.ql-disabled) {
     @apply border-none;
 }
+:deep(.ql-snow .ql-tooltip) {
+    @apply left-0 !important;
+}
+
 </style>
