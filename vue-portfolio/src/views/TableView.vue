@@ -1,34 +1,37 @@
 <script setup lang="ts">
 import FieldsFilterDropDown from './FieldsFilterDropDown.vue'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { FieldFilter } from '@/model/field-filter'
 
 const people = [
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
-  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' }
+  { name: 'Miguel Vilar', open: true, job: 'Front-end Developer', email: 'miguel@example.com', city: 'Madrid' },
+  { name: 'Nestor Salcedo', open: true, job: 'Carpenterer', email: 'nestor@example.com', city: 'Sevilla' },
+  { name: 'Ana Ramos', open: true, job: 'Financial advisor', email: 'ana.ramos@example.com', city: 'Barcelona' },
+  { name: 'Cintia Monzon', open: false, job: 'Engineer', email: 'cintia@example.com', city: 'Tarragona' },
+  { name: 'Lina Colomer', open: true, job: 'Hairdresser', email: 'lina.col@example.com', city: 'Mérida' },
+  { name: 'Axel Zapata', open: false, job: 'Taxi driver', email: 'zapata.walton@example.com', city: 'Badajoz' },
+  { name: 'Tania Brito',open: true, job: 'Back-end Developer', email: 'brito.walton@example.com', city: 'Málaga' }
 ]
 
 const fields = ref<FieldFilter[]> ([
-  {'code': 'region', 'name': 'comp.SchoolMaster.region', 'selected': true},
-  {'code': 'province', 'name': 'comp.SchoolMaster.province', 'selected': true},
-  {'code': 'locality', 'name': 'comp.SchoolMaster.locality', 'selected': true},
-  {'code': 'address', 'name': 'comp.SchoolMaster.address', 'selected': true},
-  {'code': 'identification', 'name': 'comp.SchoolMaster.identification', 'selected': true},
-  {'code': 'status', 'name': 'comp.SchoolMaster.status', 'selected': true}
+  {'code': 'job', 'name': 'Profesión', 'selected': true},
+  {'code': 'open', 'name': 'Busca empleo', 'selected': false},
+  {'code': 'email', 'name': 'Email', 'selected': true},
+  {'code': 'city', 'name': 'Ciudad', 'selected': true},
 ])
+
+const selectedFields = computed(() => {
+  return fields.value.filter((field) => { return field.selected }).map(field => field.code)
+})
+
 </script>
 
 <template>
   <div class="px-4 sm:px-6 lg:px-8">
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-base font-semibold leading-6 text-gray-900">Users</h1>
-        <p class="mt-2 text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p>
+        <h1 class="text-base font-semibold leading-6 text-gray-900">Trabajadores</h1>
+        <p class="mt-2 text-sm text-gray-700">Listado de trabajadores que muestra su nombre, profesión, email, ciudad donde reside y si está disponible para trabajar.</p>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex space-x-4">
         <FieldsFilterDropDown class="ml-2" v-model="fields" />
@@ -40,18 +43,23 @@ const fields = ref<FieldFilter[]> ([
           <table class="min-w-full divide-y divide-gray-300">
             <thead>
               <tr>
-                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">Name</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Title</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Email</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Role</th>
+                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">Nombre</th>
+                <th scope="col" v-if="selectedFields.includes('open')" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Busca empleo</th>
+                <th v-if="selectedFields.includes('job')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Profesión</th>
+                <th v-if="selectedFields.includes('email')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Email</th>
+                <th v-if="selectedFields.includes('city')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ciudad</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
               <tr v-for="person in people" :key="person.email">
                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0">{{ person.name }}</td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.title }}</td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.email }}</td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.role }}</td>
+                <td v-if="selectedFields.includes('open')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                  <div v-if="person.open">Sí</div>
+                  <div v-else>No</div>
+                </td>
+                <td v-if="selectedFields.includes('job')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.job }}</td>
+                <td v-if="selectedFields.includes('email')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.email }}</td>
+                <td v-if="selectedFields.includes('city')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.city }}</td>
               </tr>
             </tbody>
           </table>
