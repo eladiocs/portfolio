@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import CollapseView from '../views/CollapseView.vue'
 import ColorSelectorView from '../views/ColorSelectorView.vue'
 import RichEditorView from '../views/RichEditorView.vue'
+import TableView from '../views/TableView.vue'
 
 
 const router = createRouter({
@@ -27,6 +28,11 @@ const router = createRouter({
       path: '/rich-editor',
       name: 'richEditor',
       component: RichEditorView
+    },
+    {
+      path: '/table',
+      name: 'table',
+      component: TableView
     }
   ]
 })

@@ -88,7 +88,7 @@ const collapseType = ref([
                 <div class="flex items-center">
                   <Switch v-model="isEnabled" :disabled="disabled" class="group relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-transparent focus:ring-offset-2 mr-2">
                     <span aria-hidden="true" class="pointer-events-none absolute h-full w-full rounded-md bg-white" />
-                    <span aria-hidden="true" :class="[isEnabled ? 'bg-sky-950' : 'bg-gray-200', 'pointer-events-none absolute mx-auto h-4 w-9 rounded-full transition-colors duration-200 ease-in-out']" />
+                    <span aria-hidden="true" :class="[isEnabled ? 'bg-green-500' : 'bg-gray-200', 'pointer-events-none absolute mx-auto h-4 w-9 rounded-full transition-colors duration-200 ease-in-out']" />
                     <span aria-hidden="true" :class="[isEnabled ? 'translate-x-5' : 'translate-x-0', disabled ? 'bg-gray-200 border-gray-400' : 'bg-white border-gray-200', 'pointer-events-none absolute left-0 inline-block h-5 w-5 transform rounded-full border shadow ring-0 transition-transform duration-200 ease-in-out']" />
                   </Switch>
                   <ChevronRightIcon 
