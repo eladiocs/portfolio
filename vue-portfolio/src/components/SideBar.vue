@@ -20,16 +20,18 @@ import {
 
 const navigation = computed(() => [
   {
-    name: 'COMPONENTES BÁSICOS',
+    name: 'SECCIÓN 1',
     children: [
       { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
       { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
       { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
+      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true },
+      { name: 'Desplegable', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
     ],
     visible: true
   },
   {
-    name: 'COMPONENTES AVANZADOS',
+    name: 'SECCIÓN 2',
     children: [
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
       { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
@@ -38,9 +40,9 @@ const navigation = computed(() => [
     visible: true
   },
   {
-    name: 'OTROS',
+    name: 'SECCIÓN 3',
     children: [
-      { name: 'Panel lateral', href: '/side-panel', icon: BuildingLibraryIcon, visible: true },
+      { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
     ],
     visible: true
   }

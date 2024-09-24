@@ -12,7 +12,9 @@ const routeDisplayNames = computed(() => {
     "color-selector": "Selector de color",
     "rich-editor": "Editor de texto enriquecido",
     "table": "Tabla con filtrado",
-    "side-panel": "Panel lateral con Wizard"
+    "forms": "Formularios",
+    "file-input": "Cargador de archivos",
+    "drop-search-add": "Desplegable con búsqueda y añadido"
   } as Record<string, string>
 })
 
@@ -31,7 +33,7 @@ const crumbs = computed(() => {
     <ol role="list" class="flex items-center space-x-4">
       <li>
         <div>
-          <router-link to="/" class="text-black">
+          <router-link to="/" class="text-sky-950">
             <HomeIcon class="h-5 w-5 flex-shrink-0" aria-hidden="true" />
             <span class="sr-only">Inicio</span>
           </router-link>
@@ -39,8 +41,8 @@ const crumbs = computed(() => {
       </li>
       <li v-for="(crumb, index) in crumbs" :key="crumb.displayName">
         <div class="flex items-center">
-          <ChevronRightIcon class="h-5 w-5 flex-shrink-0 text-black" aria-hidden="true" />
-          <router-link :id="index === crumbs.length - 1 ? 'currentCrumb' : 'crumb' + index" :to="crumb.href" class="ml-4 font-semibold text-black lg:text-lg" :aria-current="crumb.current ? 'page' : undefined">
+          <ChevronRightIcon class="h-5 w-5 flex-shrink-0 text-sky-950" aria-hidden="true" />
+          <router-link :id="index === crumbs.length - 1 ? 'currentCrumb' : 'crumb' + index" :to="crumb.href" class="ml-4 font-semibold text-sky-950 lg:text-lg" :aria-current="crumb.current ? 'page' : undefined">
             {{ crumb.displayName }}
           </router-link>
         </div>

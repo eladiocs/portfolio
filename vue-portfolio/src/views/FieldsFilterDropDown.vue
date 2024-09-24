@@ -31,7 +31,7 @@ function OnFieldClick(event: Event, field: FieldFilter) {
   <Menu as="div" class="relative inline-block text-left">
     <div>
       <MenuButton class="flex items-center">
-        <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">     
+        <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700">     
           <TableCellsIcon class="h-5 w-5" />
         </button>
       </MenuButton>
