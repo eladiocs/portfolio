@@ -65,7 +65,7 @@ fetchData()
         <h1 class="text-base font-semibold leading-6 text-gray-900">Personas</h1>
         <p class="mt-2 text-sm text-gray-700">Listado de personas incluyendo sus nombres, profesiones, emails, ciudad donde residen y si están o no disponibles para trabajar.</p>
       </div>
-      <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex space-x-4">
+      <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex space-x-12">
         <SearchBarDebounce @onSearchChange="onSearchChange" />
         <FieldsFilterDropDown class="ml-2" v-model="fields" />
       </div>

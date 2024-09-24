@@ -26,8 +26,11 @@ const editorOptions = {
         ['clean']
       ]"/>
   </div>
-  <div class="mt-4 -ml-2">
-    <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
+  <div class="mt-6">
+    <h1 class="font-semibold mt-2 text-sky-950">Resultado:</h1>
+    <div class="-ml-3.5">
+      <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
+    </div>
   </div>
 
 </template>

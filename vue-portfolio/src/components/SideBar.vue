@@ -38,11 +38,9 @@ const navigation = computed(() => [
     visible: true
   },
   {
-    name: 'PANELES',
+    name: 'OTROS',
     children: [
       { name: 'Panel lateral', href: '/side-panel', icon: BuildingLibraryIcon, visible: true },
-      { name: 'Aviso', href: '/warning', icon: AcademicCapIcon, visible: true},
-      { name: 'Wizard', href: '/wizard', icon: RectangleGroupIcon, visible: true},
     ],
     visible: true
   }
