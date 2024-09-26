@@ -44,9 +44,9 @@ function close() {
           <DialogTitle as="h3" class="text-base font-semibold leading-6 text-gray-900">Nuevo documento</DialogTitle>
           <p class="mt-2 text-sm text-gray-700">A continuación, rellene los datos del nuevo documento:</p>
           <div class="mt-4 grid grid-cols-12 gap-4">
-            <FormElement class="sm:col-span-12" :type="FormElementType.FILE" v-model="file.name" field="name" label="Seleccione el nuevo documento:" :errors="errors" @onInput="$emit('onUploadFileButtonClick')" />
-            <FormElement class="sm:col-span-12" :type="FormElementType.TEXT" v-model="file.displayName" field="displayName" label="Nombre a mostrar:" :errors="errors" />
-            <FormElement class="sm:col-span-12" :type="FormElementType.TEXT" v-model="file.description" field="description" label="Descripción:" :errors="errors" />
+            <FormElement class="sm:col-span-12" :type="FormElementType.FILE" v-model="file.name" field="name" label="Seleccione el nuevo documento:" :errors="errors" @onInput="$emit('onUploadFileButtonClick', file)" />
+            <FormElement class="sm:col-span-12" :type="FormElementType.TEXT" v-model="file.displayName" field="displayName" label="Nombre a mostrar:" :uppercase="false" :errors="errors" />
+            <FormElement class="sm:col-span-12" :type="FormElementType.TEXT" v-model="file.description" field="description" label="Descripción:" :uppercase="false" :errors="errors" />
           </div>
         </div>
         <div class="mt-5 flex space-x-2 justify-end">

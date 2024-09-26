@@ -1,408 +1,416 @@
 <script setup lang="ts">
-// import i18n  from '@/i18n'
-// import { ref, computed, onMounted, watch } from 'vue'
-// import { ExclamationCircleIcon, CalendarIcon } from '@heroicons/vue/20/solid'
-// import { isBoolean, isEmpty, cloneDeep } from "lodash-es"
-// import { getObjectProperty, addPropertyToObject } from '@/util/model-util'
-// import { formatDate, parseDate, apiFetch, formatToCurrency, formatToPercentage } from '@/util/util'
-// import { isValidDate } from '@/validators/utils'
-// import { FormElementType } from '@/model/form-element-type'
-// import { Switch } from '@headlessui/vue'
+import i18n  from '@/i18n'
+import { ref, computed, onMounted, watch } from 'vue'
+import { ExclamationCircleIcon, CalendarIcon } from '@heroicons/vue/20/solid'
+import { isBoolean, isEmpty, cloneDeep } from "lodash-es"
+import { getObjectProperty, isValidDate, formatDate, parseDate, formatToCurrency, formatToPercentage } from '@/util/utils'
+import { FormElementType } from '@/model/form-element-type'
+import { Switch } from '@headlessui/vue'
 // import { Datepicker, Autocomplete } from 'tw-elements'
-// import type { PropType } from 'vue'
+import type { PropType } from 'vue'
 
-// const props = defineProps({
-//   modelValue: {
-//     type: [Object, String, Number, Boolean, Array]
-//   },
-//   type: {
-//     type: Object as PropType<FormElementType>,
-//     required: true,
-//     default: () => (FormElementType.TEXT)
-//   },
-//   label: {
-//     type: String,
-//   },
-//   field: {
-//     type: String,
-//     required: true
-//   },
-//   required: {
-//     type: Boolean,
-//     default: () => (false)
-//   },
-//   disabled: {
-//     type: Boolean,
-//     default: () => (false)
-//   },
-//   uppercase: {
-//     type: Boolean,
-//     default: () => (true)
-//   },
-//   placeholder: {
-//     type: String,
-//     required: false,
-//     default: () => (undefined)
-//   },
-//   //NUMBER PROPS
-//   min: {
-//     type: String,
-//     default: () => ("0")
-//   },
-//   //END NUMBER PROPS
-//   // SELECT PROPS
-//   options: {
-//     type: Array as PropType<Array<any>>,
-//     default: () => ([])
-//   },
-//   optionLabel: {
-//     type: String,
-//     default: () => ("")
-//   },
-//   optionValue: {
-//     type: String,
-//   },
-//   equalityAttr: {
-//     type: String,
-//     default: () => ("id")
-//   },
-//   emptyOption: {
-//     type: Boolean,
-//     default: () => (false)
-//   },
-//   emptyOptionValue: {
-//     type: [Object, String, Number],
-//     default: () => (undefined)
-//   },
-//   // END SELECT PROPS
-//   // TEXTAREA PROPS
-//   textareaRows: {
-//     type: Number,
-//     default: () => (4)
-//   },
-//   // END TEXTAREA PROPS
-//   // CHECKBOX PROPS
-//   checkboxValue: {
-//     type: [Object, String, Number, Boolean],
-//     default: () => (undefined)
-//   },
-//   // END CHECKBOX PROPS
-//   // AUTOCOMPLETE PROPS
-//   labelField: {
-//     type: String,
-//     default: () => ("")
-//   },
-//   itemContentFunction: {
-//     type: String,
-//     default: () => (null)
-//   },
-//   searchUrl: {
-//     type: String,
-//     default: () => ("")
-//   },
-//   searchField: {
-//     type: String,
-//     default: () => ("")
-//   },
-//   searchExample: {
-//     type: Object,
-//     default: () => ({})
-//   },
-//   searchMinLength: { //Minimum input length to start search.
-//     type: Number,
-//     default: () => (0)
-//   },
-//   // END AUTOCOMPLETE PROPS
-//   // DATE PROPS
-//   minDate: {
-//     type: Date,
-//     default: () => (null)
-//   },
-//   maxDate: {
-//     type: Date,
-//     default: () => (null)
-//   },
-//   //END DATE PROPS
-//   errors: {
-//     type: Object,
-//     default: () => ({})
-//   }
-// })
+const props = defineProps({
+  modelValue: {
+    type: [Object, String, Number, Boolean, Array]
+  },
+  type: {
+    type: Object as PropType<FormElementType>,
+    required: true,
+    default: () => (FormElementType.TEXT)
+  },
+  label: {
+    type: String,
+  },
+  field: {
+    type: String,
+    required: true
+  },
+  required: {
+    type: Boolean,
+    default: () => (false)
+  },
+  disabled: {
+    type: Boolean,
+    default: () => (false)
+  },
+  uppercase: {
+    type: Boolean,
+    default: () => (true)
+  },
+  placeholder: {
+    type: String,
+    required: false,
+    default: () => (undefined)
+  },
+  //NUMBER PROPS
+  min: {
+    type: String,
+    default: () => ("0")
+  },
+  //END NUMBER PROPS
+  // SELECT PROPS
+  options: {
+    type: Array as PropType<Array<any>>,
+    default: () => ([])
+  },
+  optionLabel: {
+    type: String,
+    default: () => ("")
+  },
+  optionValue: {
+    type: String,
+  },
+  equalityAttr: {
+    type: String,
+    default: () => ("id")
+  },
+  emptyOption: {
+    type: Boolean,
+    default: () => (false)
+  },
+  emptyOptionValue: {
+    type: [Object, String, Number],
+    default: () => (undefined)
+  },
+  // END SELECT PROPS
+  // TEXTAREA PROPS
+  textareaRows: {
+    type: Number,
+    default: () => (4)
+  },
+  // END TEXTAREA PROPS
+  // CHECKBOX PROPS
+  checkboxValue: {
+    type: [Object, String, Number, Boolean],
+    default: () => (undefined)
+  },
+  // END CHECKBOX PROPS
+  // AUTOCOMPLETE PROPS
+  labelField: {
+    type: String,
+    default: () => ("")
+  },
+  itemContentFunction: {
+    type: String,
+    default: () => (null)
+  },
+  searchUrl: {
+    type: String,
+    default: () => ("")
+  },
+  searchField: {
+    type: String,
+    default: () => ("")
+  },
+  searchExample: {
+    type: Object,
+    default: () => ({})
+  },
+  searchMinLength: { //Minimum input length to start search.
+    type: Number,
+    default: () => (0)
+  },
+  // END AUTOCOMPLETE PROPS
+  // DATE PROPS
+  minDate: {
+    type: Date,
+    default: () => (null)
+  },
+  maxDate: {
+    type: Date,
+    default: () => (null)
+  },
+  //END DATE PROPS
+  errors: {
+    type: Object,
+    default: () => ({})
+  }
+})
 
-// const emit = defineEmits(['update:modelValue', 'onInput', 'onChange'])
+const emit = defineEmits(['update:modelValue', 'onInput', 'onChange'])
 
-// const autocompleteText = ref<string>()
+const autocompleteText = ref<string>()
 
-// const currencyValue = ref<string>()
-// const percentageValue = ref<string>()
+const currencyValue = ref<string>()
+const percentageValue = ref<string>()
 
-// const formElementValue = computed({
-//   get() {
-//     if (props.type === FormElementType.SELECT && !isEmpty(props.modelValue) && !props.optionValue) {
-//       const objectModelValue = props.modelValue as any
-//       if (props.equalityAttr in objectModelValue) {
-//         const selectedOption = props.options.find(option => objectModelValue[props.equalityAttr] === option[props.equalityAttr])
-//         if (selectedOption) {
-//           return selectedOption
-//         }
-//       }
-//     } 
-//     else if (props.type === FormElementType.DATE && !isEmpty(props.modelValue) && isValidDate(props.modelValue as string)) {
-//       const formattedDate = formatDate(new Date(props.modelValue as string), 'DD/MMM/YYYY').replace(/(?<=.{3})./, char => char.toUpperCase())
-//       return formattedDate
+const formElementValue = computed({
+  get() {
+    if (props.type === FormElementType.SELECT && !isEmpty(props.modelValue) && !props.optionValue) {
+      const objectModelValue = props.modelValue as any
+      if (props.equalityAttr in objectModelValue) {
+        const selectedOption = props.options.find(option => objectModelValue[props.equalityAttr] === option[props.equalityAttr])
+        if (selectedOption) {
+          return selectedOption
+        }
+      }
+    } 
+    else if (props.type === FormElementType.DATE && !isEmpty(props.modelValue) && isValidDate(props.modelValue as string)) {
+      const formattedDate = formatDate(new Date(props.modelValue as string), 'DD/MMM/YYYY').replace(/(?<=.{3})./, char => char.toUpperCase())
+      return formattedDate
 
-//     } 
+    } 
 
-//     return props.modelValue
-//   },
-//   set(value) {
-//     if (props.type === FormElementType.DATE) {
-//       let date = parseDate(value, 'DD/MMM/YYYY')
+    return props.modelValue
+  },
+  set(value) {
+    if (props.type === FormElementType.DATE) {
+      let date = parseDate(value, 'DD/MMM/YYYY')
       
-//       if (!isValidDate(date)) {
-//         date = parseDate((value as string).replace(/(?<=.{3})./, char => char.toLowerCase()), 'DD/MMM/YYYY')
-//       }
+      if (!isValidDate(date)) {
+        date = parseDate((value as string).replace(/(?<=.{3})./, char => char.toLowerCase()), 'DD/MMM/YYYY')
+      }
 
-//       if (isValidDate(date)) {
-//         value = formatDate(date, 'YYYY-MM-DD')
-//       }
-//     }
-//     emit('update:modelValue', value)
-//     emit('onChange', value)
-//   }
-// })
+      if (isValidDate(date)) {
+        value = formatDate(date, 'YYYY-MM-DD')
+      }
+    }
+    emit('update:modelValue', value)
+    emit('onChange', value)
+  }
+})
 
-// watch(() => props.modelValue, () => {
-//   if (props.type === FormElementType.AUTOCOMPLETE) {
-//     // Update autocompleteText
-//     if (!isEmpty(props.modelValue)) {
-//       const objectPropertyValue = getObjectProperty(props.modelValue as any, props.labelField)
+watch(() => props.modelValue, () => {
+  if (props.type === FormElementType.AUTOCOMPLETE) {
+    // Update autocompleteText
+    if (!isEmpty(props.modelValue)) {
+      const objectPropertyValue = getObjectProperty(props.modelValue as any, props.labelField)
 
-//       if (objectPropertyValue) {
-//         autocompleteText.value = objectPropertyValue
-//       }
-//     } else {
-//       autocompleteText.value = undefined
-//     }
-//   } else if (props.type === FormElementType.CURRENCY) {
-//     if (props.modelValue !== undefined) {
-//       currencyValue.value = formatToCurrency(props.modelValue?.toString())
-//     } else {
-//       currencyValue.value = undefined
-//     }
-//   } else if (props.type === FormElementType.PERCENTAGE) {
-//     if (props.modelValue !== undefined) {
-//       percentageValue.value = formatToPercentage(props.modelValue?.toString())
-//     }
-//   }
-// })
+      if (objectPropertyValue) {
+        autocompleteText.value = objectPropertyValue
+      }
+    } else {
+      autocompleteText.value = undefined
+    }
+  } else if (props.type === FormElementType.CURRENCY) {
+    if (props.modelValue !== undefined) {
+      currencyValue.value = formatToCurrency(props.modelValue?.toString())
+    } else {
+      currencyValue.value = undefined
+    }
+  } else if (props.type === FormElementType.PERCENTAGE) {
+    if (props.modelValue !== undefined) {
+      percentageValue.value = formatToPercentage(props.modelValue?.toString())
+    }
+  }
+})
 
-// onMounted(() => {
-//   if (props.type === FormElementType.DATE) {
-//     new Datepicker(
-//       document.getElementById('datepicker-' + props.field),
-//       {
-//         startDay: 1,
-//         inline: true,
-//         format: "dd/mmm/yyyy",
-//         min: props.minDate,
-//         max: props.maxDate,
-//         monthsFull: [
-//           i18n.global.t('datepicker.monthsFull.january'),
-//           i18n.global.t('datepicker.monthsFull.february'),
-//           i18n.global.t('datepicker.monthsFull.march'),
-//           i18n.global.t('datepicker.monthsFull.april'),
-//           i18n.global.t('datepicker.monthsFull.may'),
-//           i18n.global.t('datepicker.monthsFull.june'),
-//           i18n.global.t('datepicker.monthsFull.july'),
-//           i18n.global.t('datepicker.monthsFull.august'),
-//           i18n.global.t('datepicker.monthsFull.september'),
-//           i18n.global.t('datepicker.monthsFull.october'),
-//           i18n.global.t('datepicker.monthsFull.november'),
-//           i18n.global.t('datepicker.monthsFull.december')
-//         ],
-//         monthsShort: [
-//           i18n.global.t('datepicker.monthsShort.january'),
-//           i18n.global.t('datepicker.monthsShort.february'),
-//           i18n.global.t('datepicker.monthsShort.march'),
-//           i18n.global.t('datepicker.monthsShort.april'),
-//           i18n.global.t('datepicker.monthsShort.may'),
-//           i18n.global.t('datepicker.monthsShort.june'),
-//           i18n.global.t('datepicker.monthsShort.july'),
-//           i18n.global.t('datepicker.monthsShort.august'),
-//           i18n.global.t('datepicker.monthsShort.september'),
-//           i18n.global.t('datepicker.monthsShort.october'),
-//           i18n.global.t('datepicker.monthsShort.november'),
-//           i18n.global.t('datepicker.monthsShort.december')
-//         ],
-//         weekdaysFull: [
-//           i18n.global.t('datepicker.weekdaysFull.sunday'),
-//           i18n.global.t('datepicker.weekdaysFull.monday'),
-//           i18n.global.t('datepicker.weekdaysFull.tuesday'),
-//           i18n.global.t('datepicker.weekdaysFull.wednesday'),
-//           i18n.global.t('datepicker.weekdaysFull.thursday'),
-//           i18n.global.t('datepicker.weekdaysFull.friday'),
-//           i18n.global.t('datepicker.weekdaysFull.saturday')
-//         ],
-//         weekdaysShort: [
-//           i18n.global.t('datepicker.weekdaysShort.sunday'),
-//           i18n.global.t('datepicker.weekdaysShort.monday'),
-//           i18n.global.t('datepicker.weekdaysShort.tuesday'),
-//           i18n.global.t('datepicker.weekdaysShort.wednesday'),
-//           i18n.global.t('datepicker.weekdaysShort.thursday'),
-//           i18n.global.t('datepicker.weekdaysShort.friday'),
-//           i18n.global.t('datepicker.weekdaysShort.saturday')
-//         ],
-//         weekdaysNarrow: [
-//           i18n.global.t('datepicker.weekdaysNarrow.sunday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.monday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.tuesday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.wednesday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.thursday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.friday'),
-//           i18n.global.t('datepicker.weekdaysNarrow.saturday')
-//         ]
-//       },
-//       {
-//         datepickerCellContent: "mx-auto group-[:not([data-te-datepicker-cell-disabled]):not([data-te-datepicker-cell-selected]):hover]:bg-neutral-300 group-[[data-te-datepicker-cell-selected]]:bg-red-600 group-[[data-te-datepicker-cell-selected]]:text-white group-[:not([data-te-datepicker-cell-selected])[data-te-datepicker-cell-focused]]:bg-neutral-100 group-[[data-te-datepicker-cell-focused]]:data-[te-datepicker-cell-selected]:bg-red-600 group-[[data-te-datepicker-cell-current]]:border-solid group-[[data-te-datepicker-cell-current]]:border-black group-[[data-te-datepicker-cell-current]]:border dark:group-[:not([data-te-datepicker-cell-disabled]):not([data-te-datepicker-cell-selected]):hover]:bg-white/10 dark:group-[[data-te-datepicker-cell-current]]:border-white dark:group-[:not([data-te-datepicker-cell-selected])[data-te-datepicker-cell-focused]]:bg-white/10 dark:text-white dark:group-[[data-te-datepicker-cell-disabled]]:text-neutral-500",
-//       }
-//     )
-//   } else if (props.type === FormElementType.AUTOCOMPLETE) {
-//     const autocompleteElement = document.getElementById('autocomplete-' + props.field)
-//     let dataFilter = undefined
+onMounted(() => {
+  if (props.type === FormElementType.CURRENCY) {
+    if (props.modelValue !== undefined) {
+      currencyValue.value = formatToCurrency(props.modelValue?.toString())
+    }
+  } else if (props.type === FormElementType.PERCENTAGE) {
+    if (props.modelValue !== undefined) {
+      percentageValue.value = formatToPercentage(props.modelValue?.toString())
+    }
+  }
+})
+  // if (props.type === FormElementType.DATE) {
+  //   new Datepicker(
+  //     document.getElementById('datepicker-' + props.field),
+  //     {
+  //       startDay: 1,
+  //       inline: true,
+  //       format: "dd/mmm/yyyy",
+  //       min: props.minDate,
+  //       max: props.maxDate,
+  //       monthsFull: [
+  //         i18n.global.t('datepicker.monthsFull.january'),
+  //         i18n.global.t('datepicker.monthsFull.february'),
+  //         i18n.global.t('datepicker.monthsFull.march'),
+  //         i18n.global.t('datepicker.monthsFull.april'),
+  //         i18n.global.t('datepicker.monthsFull.may'),
+  //         i18n.global.t('datepicker.monthsFull.june'),
+  //         i18n.global.t('datepicker.monthsFull.july'),
+  //         i18n.global.t('datepicker.monthsFull.august'),
+  //         i18n.global.t('datepicker.monthsFull.september'),
+  //         i18n.global.t('datepicker.monthsFull.october'),
+  //         i18n.global.t('datepicker.monthsFull.november'),
+  //         i18n.global.t('datepicker.monthsFull.december')
+  //       ],
+  //       monthsShort: [
+  //         i18n.global.t('datepicker.monthsShort.january'),
+  //         i18n.global.t('datepicker.monthsShort.february'),
+  //         i18n.global.t('datepicker.monthsShort.march'),
+  //         i18n.global.t('datepicker.monthsShort.april'),
+  //         i18n.global.t('datepicker.monthsShort.may'),
+  //         i18n.global.t('datepicker.monthsShort.june'),
+  //         i18n.global.t('datepicker.monthsShort.july'),
+  //         i18n.global.t('datepicker.monthsShort.august'),
+  //         i18n.global.t('datepicker.monthsShort.september'),
+  //         i18n.global.t('datepicker.monthsShort.october'),
+  //         i18n.global.t('datepicker.monthsShort.november'),
+  //         i18n.global.t('datepicker.monthsShort.december')
+  //       ],
+  //       weekdaysFull: [
+  //         i18n.global.t('datepicker.weekdaysFull.sunday'),
+  //         i18n.global.t('datepicker.weekdaysFull.monday'),
+  //         i18n.global.t('datepicker.weekdaysFull.tuesday'),
+  //         i18n.global.t('datepicker.weekdaysFull.wednesday'),
+  //         i18n.global.t('datepicker.weekdaysFull.thursday'),
+  //         i18n.global.t('datepicker.weekdaysFull.friday'),
+  //         i18n.global.t('datepicker.weekdaysFull.saturday')
+  //       ],
+  //       weekdaysShort: [
+  //         i18n.global.t('datepicker.weekdaysShort.sunday'),
+  //         i18n.global.t('datepicker.weekdaysShort.monday'),
+  //         i18n.global.t('datepicker.weekdaysShort.tuesday'),
+  //         i18n.global.t('datepicker.weekdaysShort.wednesday'),
+  //         i18n.global.t('datepicker.weekdaysShort.thursday'),
+  //         i18n.global.t('datepicker.weekdaysShort.friday'),
+  //         i18n.global.t('datepicker.weekdaysShort.saturday')
+  //       ],
+  //       weekdaysNarrow: [
+  //         i18n.global.t('datepicker.weekdaysNarrow.sunday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.monday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.tuesday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.wednesday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.thursday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.friday'),
+  //         i18n.global.t('datepicker.weekdaysNarrow.saturday')
+  //       ]
+  //     },
+  //     {
+  //       datepickerCellContent: "mx-auto group-[:not([data-te-datepicker-cell-disabled]):not([data-te-datepicker-cell-selected]):hover]:bg-neutral-300 group-[[data-te-datepicker-cell-selected]]:bg-red-600 group-[[data-te-datepicker-cell-selected]]:text-white group-[:not([data-te-datepicker-cell-selected])[data-te-datepicker-cell-focused]]:bg-neutral-100 group-[[data-te-datepicker-cell-focused]]:data-[te-datepicker-cell-selected]:bg-red-600 group-[[data-te-datepicker-cell-current]]:border-solid group-[[data-te-datepicker-cell-current]]:border-black group-[[data-te-datepicker-cell-current]]:border dark:group-[:not([data-te-datepicker-cell-disabled]):not([data-te-datepicker-cell-selected]):hover]:bg-white/10 dark:group-[[data-te-datepicker-cell-current]]:border-white dark:group-[:not([data-te-datepicker-cell-selected])[data-te-datepicker-cell-focused]]:bg-white/10 dark:text-white dark:group-[[data-te-datepicker-cell-disabled]]:text-neutral-500",
+  //     }
+  //   )
+  // } else if (props.type === FormElementType.AUTOCOMPLETE) {
+  //   const autocompleteElement = document.getElementById('autocomplete-' + props.field)
+  //   let dataFilter = undefined
 
-//     // Update autocompleteText
-//     if (!isEmpty(props.modelValue)) {
-//       const objectPropertyValue = getObjectProperty(props.modelValue as any, props.labelField)
+  //   // Update autocompleteText
+  //   if (!isEmpty(props.modelValue)) {
+  //     const objectPropertyValue = getObjectProperty(props.modelValue as any, props.labelField)
 
-//       if (objectPropertyValue) {
-//         autocompleteText.value = objectPropertyValue
-//       }
-//     }
+  //     if (objectPropertyValue) {
+  //       autocompleteText.value = objectPropertyValue
+  //     }
+  //   }
 
-//     // Data filter
-//     if (props.searchUrl) {
-//       dataFilter = async (value: string) => {
-//         const objectFilter = addPropertyToObject(props.searchExample, props.searchField, value)
+  //   // Data filter
+  //   if (props.searchUrl) {
+  //     dataFilter = async (value: string) => {
+  //       const objectFilter = addPropertyToObject(props.searchExample, props.searchField, value)
 
-//         const options = {
-//           method: 'POST',
-//           body: JSON.stringify(objectFilter),
-//           headers: {
-//             'Accept': 'application/json',
-//             'Content-Type': 'application/json',
-//             'Referrer-Policy': 'no-referrer-when-downgrade',
-//           }  
-//         }
+  //       const options = {
+  //         method: 'POST',
+  //         body: JSON.stringify(objectFilter),
+  //         headers: {
+  //           'Accept': 'application/json',
+  //           'Content-Type': 'application/json',
+  //           'Referrer-Policy': 'no-referrer-when-downgrade',
+  //         }  
+  //       }
 
-//         return await apiFetch<any[]>(props.searchUrl, options)
-//       }
-//     } else {
-//       dataFilter = (value: string) => {
-//         return props.options.filter((item) => {
-//           return getObjectProperty(item, props.labelField).toLowerCase().includes(value.toLowerCase())
-//         })
-//       }
-//     }
+  //       return await apiFetch<any[]>(props.searchUrl, options)
+  //     }
+  //   } else {
+  //     dataFilter = (value: string) => {
+  //       return props.options.filter((item) => {
+  //         return getObjectProperty(item, props.labelField).toLowerCase().includes(value.toLowerCase())
+  //       })
+  //     }
+  //   }
 
-//     new Autocomplete(autocompleteElement, {
-//       filter: dataFilter,
-//       displayValue: (value: any) => getObjectProperty(value, props.labelField),
-//       itemContent: props.itemContentFunction,
-//       threshold: props.searchMinLength,
-//       debounce: 500,
-//       noResults: i18n.global.t('comp.Global.noResultsFound')
-//     })
+  //   new Autocomplete(autocompleteElement, {
+  //     filter: dataFilter,
+  //     displayValue: (value: any) => getObjectProperty(value, props.labelField),
+  //     itemContent: props.itemContentFunction,
+  //     threshold: props.searchMinLength,
+  //     debounce: 500,
+  //     noResults: i18n.global.t('comp.Global.noResultsFound')
+  //   })
 
-//     autocompleteElement!.addEventListener('itemSelect.te.autocomplete', (e: any) => {
-//       if (!isEmpty(e.value)) {
-//         formElementValue.value = e.value
-//         autocompleteText.value = getObjectProperty(e.value, props.labelField)
-//       }
-//     })
+  //   autocompleteElement!.addEventListener('itemSelect.te.autocomplete', (e: any) => {
+  //     if (!isEmpty(e.value)) {
+  //       formElementValue.value = e.value
+  //       autocompleteText.value = getObjectProperty(e.value, props.labelField)
+  //     }
+  //   })
 
-//     autocompleteElement!.addEventListener('update.te.autocomplete', (e: any) => {
+  //   autocompleteElement!.addEventListener('update.te.autocomplete', (e: any) => {
 
-//     })
+  //   })
 
-//     autocompleteElement!.addEventListener('close.te.autocomplete', (e: any) => {
-//       if (isEmpty(formElementValue.value)) {
-//         autocompleteText.value = undefined
-//       } else if (autocompleteText.value !== getObjectProperty(formElementValue.value, props.labelField)) {
-//         autocompleteText.value = undefined
-//         formElementValue.value = undefined
-//       } 
-//     })
+  //   autocompleteElement!.addEventListener('close.te.autocomplete', (e: any) => {
+  //     if (isEmpty(formElementValue.value)) {
+  //       autocompleteText.value = undefined
+  //     } else if (autocompleteText.value !== getObjectProperty(formElementValue.value, props.labelField)) {
+  //       autocompleteText.value = undefined
+  //       formElementValue.value = undefined
+  //     } 
+  //   })
 
-//     autocompleteElement!.addEventListener('open.te.autocomplete', (e: any) => {
-//       if (isEmpty(formElementValue.value)) {
-//         const inputElement = document.getElementById(props.field)
+  //   autocompleteElement!.addEventListener('open.te.autocomplete', (e: any) => {
+  //     if (isEmpty(formElementValue.value)) {
+  //       const inputElement = document.getElementById(props.field)
         
-//         if (inputElement) {
-//           inputElement.dispatchEvent(new Event('input'))
-//         }
-//       }
-//     })
-//   } else if (props.type === FormElementType.CURRENCY) {
-//     if (props.modelValue !== undefined) {
-//       currencyValue.value = formatToCurrency(props.modelValue?.toString())
-//     }
-//   } else if (props.type === FormElementType.PERCENTAGE) {
-//     if (props.modelValue !== undefined) {
-//       percentageValue.value = formatToPercentage(props.modelValue?.toString())
-//     }
-//   }
-// })
+  //       if (inputElement) {
+  //         inputElement.dispatchEvent(new Event('input'))
+  //       }
+  //     }
+  //   })
+  // } else if (props.type === FormElementType.CURRENCY) {
+  //   if (props.modelValue !== undefined) {
+  //     currencyValue.value = formatToCurrency(props.modelValue?.toString())
+  //   }
+  // } else if (props.type === FormElementType.PERCENTAGE) {
+  //   if (props.modelValue !== undefined) {
+  //     percentageValue.value = formatToPercentage(props.modelValue?.toString())
+  //   }
+  // }
+//})
 
-// function currencyValueFocus() {
-//   if(currencyValue.value) {
-//     currencyValue.value = currencyValue.value!.replace(/[^0-9,]/g, '') // Remove non-numeric characters except commas
-//   }
-// }
+function currencyValueFocus() {
+  if(currencyValue.value) {
+    currencyValue.value = currencyValue.value!.replace(/[^0-9,]/g, '') // Remove non-numeric characters except commas
+  }
+}
 
-// function currencyValueBlur() {
-//   if(isEmpty(currencyValue.value)){
-//     currencyValue.value = "0,00 €"
-//   }
-//   if(currencyValue.value) {
-//     currencyValue.value = formatToCurrency(currencyValue.value!)
-//     const currencyValueAux = cloneDeep(currencyValue.value)
-//     formElementValue.value = parseFloat(currencyValueAux.replace(/[^0-9,]/g, '').replace(",",".")) // Remove non-numeric characters except commas and convert comma to point
-//   }
-// }
+function currencyValueBlur() {
+  if(isEmpty(currencyValue.value)){
+    currencyValue.value = "0,00 €"
+  }
+  if(currencyValue.value) {
+    currencyValue.value = formatToCurrency(currencyValue.value!)
+    const currencyValueAux = cloneDeep(currencyValue.value)
+    formElementValue.value = parseFloat(currencyValueAux.replace(/[^0-9,]/g, '').replace(",",".")) // Remove non-numeric characters except commas and convert comma to point
+  }
+}
 
-// function percentageValueBlur() {
-//   percentageValue.value = formatToPercentage(percentageValue.value!)
-//   const percentageValueAux = cloneDeep(percentageValue.value)
-//   formElementValue.value = parseFloat(percentageValueAux.replace(/\D/g, '')) // Remove non-numeric characters
-// }
+function percentageValueBlur() {
+  percentageValue.value = formatToPercentage(percentageValue.value!)
+  const percentageValueAux = cloneDeep(percentageValue.value)
+  formElementValue.value = parseFloat(percentageValueAux.replace(/\D/g, '')) // Remove non-numeric characters
+}
 
-// const checkCurrency = (event: KeyboardEvent) => {
-//   if(currencyValue.value === undefined) {
-//     checkNumber(event)
-//   } else {
-//     const containsComma = currencyValue.value.includes(',')
-//     if(!containsComma) {
-//       if (event.key === " " || (event.key !== "Backspace" && event.key !== "Delete" && event.key !== "," && isNaN(Number(event.key)))) {
-//         event.preventDefault();
-//       }
-//     }
-//     else {
-//       checkNumber(event)
-//     }
-//   }
-// }
+const checkCurrency = (event: KeyboardEvent) => {
+  if(currencyValue.value === undefined) {
+    checkNumber(event)
+  } else {
+    const containsComma = currencyValue.value.includes(',')
+    if(!containsComma) {
+      if (event.key === " " || (event.key !== "Backspace" && event.key !== "Delete" && event.key !== "," && isNaN(Number(event.key)))) {
+        event.preventDefault();
+      }
+    }
+    else {
+      checkNumber(event)
+    }
+  }
+}
 
-// const checkNumber = (event: KeyboardEvent) => {
-//   if (event.key === " " || (event.key !== "Backspace" && event.key !== "Delete" && isNaN(Number(event.key))) ) {
-//     event.preventDefault();
-//   }
-// }
+const checkNumber = (event: KeyboardEvent) => {
+  if (event.key === " " || (event.key !== "Backspace" && event.key !== "Delete" && isNaN(Number(event.key))) ) {
+    event.preventDefault();
+  }
+}
 
 </script>
 
 <template>
-  <!-- <div>
+  <div>
     <label v-show="label && !([FormElementType.CHECKBOX, FormElementType.SWITCH, FormElementType.NULLABLE_SWITCH]).includes(type)" :for="field" class="block text-sm font-medium leading-6 text-gray-900 mb-2">{{ label }} <span v-if="required">*</span></label>
     <div class="relative">
       <div v-if="type === FormElementType.SELECT">
@@ -513,5 +521,5 @@
       </div>
     </div>
     <p v-show="errors[field]" v-for="(error, index) in errors[field]" :key="index" class="mt-1 text-xs text-red-600">{{ error }}</p>
-  </div> -->
+  </div>
 </template>

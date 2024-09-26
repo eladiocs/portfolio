@@ -12,27 +12,28 @@ import {
 } from '@heroicons/vue/24/outline'
 
 const fileInput = ref<any>(null);
-const files = ref<any>([{name: 'Sample name', displayName:'Sample file', description:'Sample description'}]);
-const filesAux = ref<any>([]);
+const files = ref<File[]>([]);
+const filesAux = ref<File[]>([]);
 const fileUploadDialogVisible = ref<boolean>(false)
-const fileUploadDialogModel = ref<File>({name: 'Sample name', displayName:'Sample file', description:'Sample description'})
+const file = ref<File>()
 
 const dropdownMenuItems = ref([
   { name: 'Eliminar', icon: TrashIcon, action: 'onDelete'}
 ])
-
-const onAddFile = () => {
-  filesAux.value = []
-  fileUploadDialogModel.value = {name: undefined, displayName: undefined, description: undefined}
-  fileUploadDialogVisible.value = true
-};
 
 const onAddFileConfirmation = () => {
   fileUploadDialogVisible.value = false
   files.value = files.value.concat(filesAux.value)
 };
 
-const onUploadFileButtonClick = () => {
+const onAddFile = () => {
+  file.value = {name: undefined, displayName: undefined, description: undefined, size: undefined}
+  filesAux.value = []
+  fileUploadDialogVisible.value = true
+};
+
+const onUploadFileButtonClick = (val: File) => {
+  file.value = val
   fileInput.value = document.querySelector('input[type="file"]');
   if (fileInput.value) {
     fileInput.value.click();
@@ -40,9 +41,9 @@ const onUploadFileButtonClick = () => {
 };
 
 const handleFileUpload = (event: any) => {
-  const uploadedFiles = Array.from(event.target.files);
-  filesAux.value.push(...uploadedFiles);
-  fileUploadDialogModel.value.name = filesAux.value[filesAux.value.length - 1].name
+  file.value!.name = event.target.files[0].name
+  file.value!.size = event.target.files[0].size
+  filesAux.value.push(file.value!)
 };
 
 function onDelete(file: any) {
@@ -75,15 +76,16 @@ function onDelete(file: any) {
           <tbody class="divide-y divide-gray-200">
             <tr v-for="(file, index) in files" :key="index">
               <td class="whitespace-nowrap px-3 py-3 text-sm font-medium text-gray-900 max-w-[12rem] truncate">
-                <div class="font-semibold">{{ file.name }}</div><!--FIXME-->
-                <div class="font-normal">Descripción del documento</div>
+                <div v-if="file.displayName" class="font-semibold">{{ file.displayName }}</div>
+                <div v-else class="font-semibold">{{ file.name }}</div>
+                <div v-if="file.description" class="font-normal">{{ file.description }}</div>
               </td>
               <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
                 <DropDown v-if="dropdownMenuItems.length > 0" :object="file" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onDelete="onDelete(file)">
                   <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
                 </DropDown>
               </td>
-              <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ (file.size / 1000000).toFixed(2) }} MB</td>
+              <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">{{ (file.size! / 1000000).toFixed(2) }} MB</td>
             </tr>
           </tbody>
         </table>
@@ -101,6 +103,6 @@ function onDelete(file: any) {
     </div>
   </div>
 
-  <UploadFileDialog v-model="fileUploadDialogModel" v-model:visible="fileUploadDialogVisible" @onUploadFileButtonClick="onUploadFileButtonClick" @onOkButtonClick="onAddFileConfirmation"/>  
+  <UploadFileDialog v-model="file" v-model:visible="fileUploadDialogVisible" @onUploadFileButtonClick="onUploadFileButtonClick" @onOkButtonClick="onAddFileConfirmation"/>  
 
 </template>
