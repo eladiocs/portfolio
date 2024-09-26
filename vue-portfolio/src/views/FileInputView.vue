@@ -90,7 +90,7 @@ function onDelete(file: any) {
           </tbody>
         </table>
       </div>
-      <div v-show="files.length === 0" class="rounded-md bg-blue-50 p-3">
+      <div v-show="files.length === 0" class="rounded-md bg-blue-50 p-4">
         <div class="flex">
           <div class="flex-shrink-0">
             <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
