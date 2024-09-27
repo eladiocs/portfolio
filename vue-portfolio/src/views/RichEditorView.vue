@@ -37,10 +37,10 @@ const editorOptions = {
 
 <style scoped>
 :deep(.ql-container) {
-    @apply h-[16rem] w-1/2 bg-white font-sans;
+    @apply h-[16rem] lg:w-1/2 sm:w-full bg-white font-sans;
 }
 :deep(.ql-toolbar) {
-    @apply w-1/2;
+    @apply lg:w-1/2 sm:w-full;
 }
 :deep(.ql-editor) {
     @apply text-sm leading-6;

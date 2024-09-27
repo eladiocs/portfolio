@@ -32,7 +32,7 @@ function setStatus() {
       </div>
     </template>
   </Collapse>
-  <Collapse title="Checkeable" :editable="true" class="mt-6 lg:w-2/3 sm:w-full" :default-open="false">
+  <Collapse title="Básico con check" :editable="true" class="mt-6 lg:w-2/3 sm:w-full" :default-open="false">
     <template v-slot:header>
       <input type="checkbox" class="h-4 w-4 rounded border-sky-950 text-gray-700 focus:ring-sky-950 ml-4"/>
     </template>
@@ -48,7 +48,6 @@ function setStatus() {
         Este es un colapsable más avanzado que pasa por diferentes estados y se habilita activando un switch.
         <div class="w-[10rem] mt-4 mb-2">
           <select id="location" name="location" v-model="selectedLocation" @change="setStatus()" class="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-sky-950 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-sky-950 sm:text-sm sm:leading-6">
-            <option></option>
             <option>United States</option>
             <option>Canada</option>
             <option>Mexico</option>

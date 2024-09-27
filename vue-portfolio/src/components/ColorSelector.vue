@@ -305,7 +305,7 @@ const selected = computed({
         </div>
       </ListboxButton>
       <transition leave-active-class="transition ease-in duration-100" leave-from-class="opacity-100" leave-to-class="opacity-0">
-        <ListboxOptions class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md text-base sm:text-sm">
+        <ListboxOptions class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md text-sm sm:text-sm">
           <ListboxOption as="template" v-for="option in colors" :key="option.name" :value="option" v-slot="{ active, selected }">
             <li :class="[option.color, option.textColor]" class="relative cursor-default select-none py-2 pl-3 pr-4">
               <span :class="[active ? 'font-semibold' : 'font-normal', 'block truncate']">{{ option.name }}</span>
