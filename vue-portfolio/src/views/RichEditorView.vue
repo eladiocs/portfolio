@@ -27,7 +27,7 @@ const editorOptions = {
       ]"/>
   </div>
   <div class="mt-6">
-    <h1 class="font-semibold mt-2 text-sky-950">Resultado:</h1>
+    <h1 class="font-semibold mt-2 text-sm text-sky-950">Resultado:</h1>
     <div class="-ml-3.5">
       <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
     </div>
