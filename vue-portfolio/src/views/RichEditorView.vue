@@ -14,22 +14,24 @@ const editorOptions = {
 </script>
 
 <template>
-  <div class="overflow-hidden">
-    <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
-      :toolbar="[
-        ['bold', 'italic', 'underline', { 'color': [] }],
-        ['blockquote', 'link'],
-        ['image', 'video'],
-        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'align': [] }],
-        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-        [{ 'font': [] }],
-        ['clean']
-      ]"/>
-  </div>
-  <div class="mt-6">
-    <h1 class="font-semibold mt-2 text-sm text-sky-950">Resultado:</h1>
-    <div class="-ml-3.5">
-      <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
+  <div class="fixed w-full">
+    <div>
+      <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
+        :toolbar="[
+          ['bold', 'italic', 'underline', { 'color': [] }],
+          ['blockquote', 'link'],
+          ['image', 'video'],
+          [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'align': [] }],
+          [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+          [{ 'font': [] }],
+          ['clean']
+        ]"/>
+    </div>
+    <div class="mt-6">
+      <h1 class="font-semibold mt-2 text-sm text-sky-950">Resultado:</h1>
+      <div class="-ml-3.5">
+        <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
+      </div>
     </div>
   </div>
 
