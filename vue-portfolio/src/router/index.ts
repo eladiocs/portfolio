@@ -6,6 +6,10 @@ import RichEditorView from '../views/RichEditorView.vue'
 import TableView from '../views/TableView.vue'
 import FileInputView from '../views/FileInputView.vue'
 import DropSearchAddView from '../views/DropSearchAddView.vue'
+import CalendarView from '../views/CalendarView.vue'
+import HistoryView from '../views/HistoryView.vue'
+import FormsView from '../views/FormsView.vue'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -44,6 +48,21 @@ const router = createRouter({
       path: '/table',
       name: 'table',
       component: TableView
+    },
+    {
+      path: '/calendar',
+      name: 'calendar',
+      component: CalendarView
+    },
+    {
+      path: '/history',
+      name: 'history',
+      component: HistoryView
+    },
+    {
+      path: '/forms',
+      name: 'forms',
+      component: FormsView
     }
   ]
 })

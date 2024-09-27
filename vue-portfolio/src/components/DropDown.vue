@@ -18,7 +18,7 @@ defineProps(['object', 'dropdownMenuItems'])
         <div v-for="item in dropdownMenuItems" :key="item.name">
           <MenuItem  v-slot="{ active }">
             <a href="#" class="justify-between" :class="[active ? 'bg-gray-100 text-gray-900' : 'text-gray-700', 'group flex items-center px-4 py-2 text-sm']" @click="$emit(item.action, object)">
-              <div class="min-w-[7rem] overflow-x-hidden mr-2">{{ item.name }}</div>
+              <div class="w-[5rem] overflow-x-hidden mr-2">{{ item.name }}</div>
               <div class="w-5"><component v-bind:is="item.icon" class="h-5 w-5 text-gray-400 group-hover:text-gray-500" aria-hidden="true"></component></div>
             </a>
           </MenuItem>

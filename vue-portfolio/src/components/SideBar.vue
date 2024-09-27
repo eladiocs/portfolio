@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import CollapseMenu from '@/components/CollapseMenu.vue'
+import { useRouter } from 'vue-router';
 
 import {
   Dialog,
@@ -25,6 +26,11 @@ const emit = defineEmits(['update:modelValue'])
 function closeSidebar() {
   emit('update:modelValue', false)
 }
+const router = useRouter();
+
+router.beforeEach(() => {
+  closeSidebar();
+});
 
 const navigation = computed(() => [
   {
@@ -32,9 +38,7 @@ const navigation = computed(() => [
     children: [
       { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
       { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
-      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
-      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true },
-      { name: 'Desplegable', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
+      { name: 'Drop-search-add', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
     ],
     visible: true
   },
@@ -42,8 +46,8 @@ const navigation = computed(() => [
     name: 'SECCIÓN 2',
     children: [
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
-      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
-      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
+      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
+      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true }
     ],
     visible: true
   },
@@ -51,8 +55,10 @@ const navigation = computed(() => [
     name: 'SECCIÓN 3',
     children: [
       { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
+      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
+      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
     ],
-    visible: true
+    visible: false
   }
 ])
 

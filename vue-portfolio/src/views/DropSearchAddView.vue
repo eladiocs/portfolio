@@ -9,7 +9,11 @@ import {
 
 const searchQuery = ref<string>("")
 
-const regions = ref<any[]>([{name:'Andalucía'}, {name:'Madrid'}, {name: 'Castilla y León'}])
+const regions = ref<any[]>([
+  {name:'Andalucía', description: 'Andalucía es una comunidad autónoma española del sur de la península.'}, 
+  {name:'Madrid', description: 'La Comunidad de Madrid​ es una comunidad autónoma española situada en el interior de la península ibérica.'}, 
+  {name: 'Galicia', description: 'Galicia es una comunidad autónoma al noroeste de España.' }]
+)
 const selectedRegions = ref<any>([])
 
 const dropdownMenuItems = ref([
@@ -56,15 +60,15 @@ function onSelectRegionFilter(regionFilter: any) {
       <div class="mt-6 flow-root">
         <div class="-mx-4 -my-2 overflow-visible sm:-mx-6 lg:-mx-8">
           <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-            <table v-show="selectedRegions.length > 0" class="min-w-full divide-y divide-gray-300">
+            <table class="min-w-full divide-y divide-gray-300">
               <thead>
                 <tr>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Comunidad autónoma</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Descripción</th>
+                  <th scope="col" class="w-4/12 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">CCAA</th>
+                  <th scope="col" class="w-1/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
+                  <th scope="col" class="w-7/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Descripción</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-gray-200">
+              <tbody v-if="selectedRegions.length > 0" class="divide-y divide-gray-200">
                 <tr v-for="(regionFilter, index) in selectedRegions" :key="index">
                   <td class="whitespace-normal py-3 pl-4 pr-3 text-sm font-medium text-gray-900">{{ regionFilter.name }}</td>
                   <td>
@@ -72,20 +76,26 @@ function onSelectRegionFilter(regionFilter: any) {
                       <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
                     </DropDown>
                   </td>
-                  <td class="whitespace-normal px-3 py-4 text-sm text-gray-500">El usuario tendrá restringido el acceso por la siguiente CCAA: {{ regionFilter.name }}</td>
+                  <td class="whitespace-normal px-3 py-4 text-sm text-gray-500">{{ regionFilter.description }}</td>
+                </tr>
+              </tbody>
+              <tbody v-else class="divide-y divide-gray-200">
+                <tr>
+                  <td colspan="3" class="whitespace-normal py-3 pl-4 pr-3 text-sm text-gray-900">
+                    <div class="rounded-md bg-blue-50 p-4">
+                      <div class="flex">
+                        <div class="flex-shrink-0">
+                          <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
+                        </div>
+                        <div class="ml-3 flex-1 md:flex md:justify-between">
+                          <p class="text-sm text-blue-700">No ha seleccionado ninguna comunidad autónoma.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
-            <div v-show="selectedRegions.length === 0" class="rounded-md bg-blue-50 p-4">
-              <div class="flex">
-                <div class="flex-shrink-0">
-                  <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
-                </div>
-                <div class="ml-3 flex-1 md:flex md:justify-between">
-                  <p class="text-sm text-blue-700">No ha seleccionado ninguna comunidad autónoma.</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
