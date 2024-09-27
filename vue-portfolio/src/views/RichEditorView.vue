@@ -43,7 +43,7 @@ const editorOptions = {
     @apply lg:w-1/2 sm:w-full;
 }
 :deep(.ql-editor) {
-    @apply text-sm leading-6;
+    @apply text-sm leading-6 text-base !important;
 }
 :deep(.ql-container.ql-snow.ql-disabled) {
     @apply border-none;
