@@ -14,7 +14,7 @@ const editorOptions = {
 </script>
 
 <template>
-  <div class="fixed w-full">
+  <div>
     <div>
       <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
         :toolbar="[
