@@ -59,14 +59,14 @@ function onSelectRegionFilter(regionFilter: any) {
             <table v-show="selectedRegions.length > 0" class="min-w-full divide-y divide-gray-300">
               <thead>
                 <tr>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">Comunidad autónoma</th>
+                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Comunidad autónoma</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Descripción</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
                 <tr v-for="(regionFilter, index) in selectedRegions" :key="index">
-                  <td class="whitespace-normal px-3 py-4 text-sm font-medium text-gray-900">{{ regionFilter.name }}</td>
+                  <td class="whitespace-normal py-3 pl-4 pr-3 text-sm font-medium text-gray-900">{{ regionFilter.name }}</td>
                   <td>
                     <DropDown v-if="dropdownMenuItems.length > 0" :object="regionFilter" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onDeleteRegion="onDeleteRegion">
                       <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>

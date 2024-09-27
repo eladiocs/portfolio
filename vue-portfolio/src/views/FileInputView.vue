@@ -67,14 +67,14 @@ function onDelete(file: any) {
       <table v-show="files.length > 0" class="min-w-full divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="py-3 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">Nombre del documento</th>
+            <th scope="col" class="py-3 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Nombre del documento</th>
             <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900"></th>
             <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900">Tamaño</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
           <tr v-for="(file, index) in files" :key="index">
-            <td class="whitespace-nowrap px-3 py-3 text-sm font-medium text-gray-900 max-w-[12rem] truncate">
+            <td class="whitespace-nowrap py-3 pl-4 pr-3 text-sm font-medium text-gray-900 max-w-[12rem] truncate">
               <div v-if="file.displayName" class="font-semibold">{{ file.displayName }}</div>
               <div v-else class="font-semibold">{{ file.name }}</div>
               <div v-if="file.description" class="font-normal">{{ file.description }}</div>
