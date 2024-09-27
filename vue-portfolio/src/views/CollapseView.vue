@@ -25,14 +25,14 @@ function setStatus() {
 </script>
 
 <template>
-  <Collapse title="Colapsable básico" :editable="false" class="mt-2 w-2/3" :default-open="false">
+  <Collapse title="Básico" :editable="false" class="mt-2 lg:w-2/3 sm:w-full" :default-open="false">
     <template v-slot:body>
       <div class="px-4 pb-4">
         Aquí podría introducir cualquier información, desde una tabla, un gráfico, etc.
       </div>
     </template>
   </Collapse>
-  <Collapse title="Colapsable con checkbox" :editable="true" class="mt-6 w-2/3" :default-open="false">
+  <Collapse title="Checkeable" :editable="true" class="mt-6 lg:w-2/3 sm:w-full" :default-open="false">
     <template v-slot:header>
       <input type="checkbox" class="h-4 w-4 rounded border-sky-950 text-gray-700 focus:ring-sky-950 ml-4"/>
     </template>
@@ -42,7 +42,7 @@ function setStatus() {
       </div>
     </template>
   </Collapse>
-  <CollapseSwitch class="mt-6 w-2/3" title="Colapsable de estados con switch" :editable="false" :type="status" v-model:enabled="item.selected" @onSwitchChange="onSwitchChange()">
+  <CollapseSwitch class="mt-6 lg:w-2/3 sm:w-full" title="Avanzado" :editable="false" :type="status" v-model:enabled="item.selected" @onSwitchChange="onSwitchChange()">
     <template v-slot:body>
       <div class="px-4 py-4">
         Este es un colapsable más avanzado que pasa por diferentes estados y se habilita activando un switch.
