@@ -39,9 +39,9 @@
       un software de sistemas de información geográfico (SIG).
     </p>
   </div>
-  <h1 class="mt-4 mb-2 font-semibold text-base lg:text-lg">Educación</h1>
+  <h1 class="mt-4 mb-1 font-semibold text-base lg:text-lg">Educación</h1>
   <div>
-    <p class="text-sm font-medium lg:text-base leading-6 px-1">Grado Superior de Desarrollo de Aplicaciones Multiplataforma (DAM), 2020 - 2022</p>
+    <p class="text-sm font-medium lg:text-base leading-6 px-1">Grado Superior de Desarrollo de Aplicaciones Multiplataforma (DAM)</p>
     <p class="text-sm lg:text-base leading-6 px-1">Instituto de Fomento Ocupacional (Maracena)</p>
   </div>
 </template>
