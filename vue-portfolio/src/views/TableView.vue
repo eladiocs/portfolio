@@ -62,7 +62,7 @@ fetchData()
   <div class="sm:flex sm:items-center">
     <div class="sm:flex-auto">
       <h1 class="text-base font-semibold leading-6 text-gray-900">Personas</h1>
-      <p class="hidden md:block mt-2 text-sm text-gray-700">Listado de personas incluyendo sus nombres, profesiones, emails, ciudad donde residen y si están o no disponibles para trabajar.</p>
+      <p class="hidden md:block mt-2 text-sm text-gray-700">A continuación, puede seleccionar las columnas que desee mostrar y filtrar por nombre de la persona.</p>
     </div>
     <div class="ml-4 mt-4 flex justify-between">
       <SearchBarDebounce @onSearchChange="onSearchChange" />

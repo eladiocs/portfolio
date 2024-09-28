@@ -16,6 +16,8 @@ const editorOptions = {
 <template>
   <div>
     <div>
+      <h1 class="text-base font-semibold leading-6 text-gray-900">Rich editor</h1>
+      <p class="text-sm text-gray-700 mt-2 mb-3">A continuación, puede introducir texto formateado, listas, enlaces, fotos o inlcuso vídeos:</p>
       <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
         :toolbar="[
           ['bold', 'italic', 'underline', { 'color': [] }],
@@ -27,8 +29,8 @@ const editorOptions = {
           ['clean']
         ]"/>
     </div>
-    <div class="mt-6">
-      <h1 class="font-semibold mt-2 text-sm text-sky-950">Resultado:</h1>
+    <div class="mt-4">
+      <h1 class="font-semibold text-base text-gray-900">Resultado:</h1>
       <div class="-ml-3.5">
         <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
       </div>
@@ -45,7 +47,7 @@ const editorOptions = {
     @apply lg:w-1/2 sm:w-full;
 }
 :deep(.ql-editor) {
-    @apply text-sm leading-6 text-base !important;
+    @apply pt-1 text-sm leading-6 text-base !important;
 }
 :deep(.ql-container.ql-snow.ql-disabled) {
     @apply border-none;

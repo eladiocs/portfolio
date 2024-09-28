@@ -53,16 +53,16 @@ function onDelete(file: any) {
 
 <template>
   <div class="lg:w-1/2 sm:w-full">
-    <div class="flex justify-between items-center mt-2">
+    <div class="flex justify-between items-center">
       <div>
         <h1 class="text-base font-semibold text-gray-900 pb-2">Documentos</h1>
-        <p class="text-sm text-gray-700">A continuación, puede gestionar los documentos que aparecerán en esta sección:</p>
+        <p class="text-sm text-gray-700">A continuación, puede subir archivos tales como documentos o fotos:</p>
       </div>
       <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="onAddFile">
         <PlusIcon class="h-5 w-5"/>
       </button>
-      <input type="file" class="hidden" @change="handleFileUpload"/>
     </div>
+    <input type="file" class="hidden" @change="handleFileUpload"/>
     <div class="overflow-visible mt-4">
       <table v-show="files.length > 0" class="min-w-full divide-y divide-gray-300">
         <thead>

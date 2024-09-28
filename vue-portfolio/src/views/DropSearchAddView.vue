@@ -44,11 +44,12 @@ function onSelectRegionFilter(regionFilter: any) {
 
 <template>
   <div class="lg:w-1/2 sm:w-full">
-    <div class="-ml-4 -mt-2 flex flex-wrap items-center justify-between sm:flex-nowrap">
-      <div class="ml-4 mt-2">
+    <div class="flex items-center justify-between">
+      <div>
         <h3 class="text-base font-semibold leading-6 text-gray-900">Comunidades autónomas</h3>
+        <p class="text-sm text-gray-700 mt-2 mb-3">A continuación, puede buscar y añadir comunidades autónomas:</p>
       </div>
-      <div class="ml-4 mt-2 flex-shrink-0">
+      <div>
         <DropSearchAdd :searchItems="searchQueryRegions" @onSearchChange="onSearchChange" @click="onSearchChange('')" @onSelectItem="onSelectRegionFilter">
           <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" @click="$emit('onOkButtonClick')">
             <PlusIcon class="h-5 w-5"/>
