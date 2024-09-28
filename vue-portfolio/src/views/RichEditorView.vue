@@ -17,7 +17,7 @@ const editorOptions = {
   <div>
     <div>
       <h1 class="text-base font-semibold leading-6 text-gray-900">Rich editor</h1>
-      <p class="text-sm text-gray-700 mt-2 mb-3">A continuación, puede introducir texto formateado, listas, enlaces, fotos o inlcuso vídeos:</p>
+      <p class="text-sm text-gray-700 mt-2 mb-4">Puede introducir texto formateado, listas, enlaces, fotos o inlcuso vídeos:</p>
       <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
         :toolbar="[
           ['bold', 'italic', 'underline', { 'color': [] }],

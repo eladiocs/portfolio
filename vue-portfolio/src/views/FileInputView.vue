@@ -56,7 +56,7 @@ function onDelete(file: any) {
     <div class="flex justify-between items-center">
       <div>
         <h1 class="text-base font-semibold text-gray-900 pb-2">Documentos</h1>
-        <p class="text-sm text-gray-700">A continuación, puede subir archivos tales como documentos o fotos:</p>
+        <p class="text-sm text-gray-700">Puede subir archivos tales como documentos o fotos:</p>
       </div>
       <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="onAddFile">
         <PlusIcon class="h-5 w-5"/>

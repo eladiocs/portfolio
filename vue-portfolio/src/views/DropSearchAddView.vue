@@ -47,7 +47,7 @@ function onSelectRegionFilter(regionFilter: any) {
     <div class="flex items-center justify-between">
       <div>
         <h3 class="text-base font-semibold leading-6 text-gray-900">Comunidades autónomas</h3>
-        <p class="text-sm text-gray-700 mt-2 mb-3">A continuación, puede buscar y añadir comunidades autónomas:</p>
+        <p class="text-sm text-gray-700 mt-2 mb-3">Puede buscar y añadir comunidades autónomas:</p>
       </div>
       <div>
         <DropSearchAdd :searchItems="searchQueryRegions" @onSearchChange="onSearchChange" @click="onSearchChange('')" @onSelectItem="onSelectRegionFilter">
