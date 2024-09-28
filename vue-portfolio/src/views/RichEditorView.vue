@@ -47,13 +47,16 @@ const editorOptions = {
     @apply lg:w-1/2 sm:w-full;
 }
 :deep(.ql-editor) {
-    @apply pt-1 text-sm leading-6 text-base !important;
+    @apply text-sm leading-6 text-base !important;
 }
 :deep(.ql-container.ql-snow.ql-disabled) {
     @apply border-none;
 }
 :deep(.ql-snow .ql-tooltip) {
     @apply left-0 !important;
+}
+:deep(.ql-container.ql-snow.ql-disabled .ql-editor) {
+    @apply pt-1;
 }
 
 </style>
