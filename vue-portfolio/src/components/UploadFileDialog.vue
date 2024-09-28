@@ -43,7 +43,7 @@ function close() {
         <div>
           <DialogTitle as="h3" class="text-base font-semibold leading-6 text-gray-900">Nuevo documento</DialogTitle>
           <p class="mt-2 text-sm text-gray-700">A continuación, rellene los datos del nuevo documento:</p>
-          <div class="mt-4">
+          <div class="mt-4 space-y-2">
             <FormElement :type="FormElementType.FILE" v-model="file.name" field="name" label="Seleccione el nuevo documento:" :errors="errors" @onInput="$emit('onUploadFileButtonClick', file)" />
             <FormElement :type="FormElementType.TEXT" v-model="file.displayName" field="displayName" label="Nombre a mostrar:" :uppercase="false" :errors="errors" />
             <FormElement :type="FormElementType.TEXT" v-model="file.description" field="description" label="Descripción:" :uppercase="false" :errors="errors" />
