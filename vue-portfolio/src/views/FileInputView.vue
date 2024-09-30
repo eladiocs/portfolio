@@ -54,7 +54,7 @@ function onDelete(file: any) {
 <template>
   <div class="lg:w-1/2 sm:w-full">
     <div class="flex justify-between items-center">
-      <div>
+      <div class="mr-2">
         <h1 class="text-base font-semibold text-gray-900 pb-2">Documentos</h1>
         <p class="text-sm text-gray-700">Puede subir archivos tales como documentos o fotos:</p>
       </div>

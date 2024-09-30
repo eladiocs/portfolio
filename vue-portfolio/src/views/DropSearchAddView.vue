@@ -45,7 +45,7 @@ function onSelectRegionFilter(regionFilter: any) {
 <template>
   <div class="lg:w-1/2 sm:w-full">
     <div class="flex items-center justify-between">
-      <div>
+      <div class="mr-2">
         <h3 class="text-base font-semibold leading-6 text-gray-900">Comunidades autónomas</h3>
         <p class="text-sm text-gray-700 mt-2 mb-3">Puede buscar y añadir comunidades autónomas:</p>
       </div>

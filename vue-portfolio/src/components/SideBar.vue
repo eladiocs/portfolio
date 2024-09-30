@@ -58,7 +58,7 @@ const navigation = computed(() => [
       { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
       { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
     ],
-    visible: false
+    visible: true
   }
 ])
 
