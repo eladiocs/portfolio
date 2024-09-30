@@ -100,8 +100,8 @@ function next() {
 <template>
   <nav aria-label="Wizard Tabs">
     <!-- WIZARD -->
-    <ol v-if="!tabMode" role="list" class="space-y-4 md:flex md:space-x-8 md:space-y-0">
-      <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="md:flex-1 relative">
+    <ol v-if="!tabMode" role="list" class="flex space-x-8 items-center">
+      <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="flex-1 relative">
         <a v-if="index < cursor" href="#" class="group complete" @click="select(index)">
           <span class="text-base font-medium text-red-600 group-hover:text-red-800">{{ $t(step.name) }}</span>          
         </a>
@@ -118,12 +118,12 @@ function next() {
       </li>
     </ol>
     <!-- TABS -->
-    <ol v-else role="list" class="space-y-4 md:flex md:space-x-8 md:space-y-0">
-      <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="md:flex-1 relative">
-        <a v-if="index == cursor" href="#" class="flex flex-col border-l-4 border-red-600 py-2 pl-4 md:border-l-0 md:border-b-4 md:pl-0 md:pb-2" aria-current="step" @click="select(index)">
+    <ol v-else role="list" class="space-y-4 flex space-x-8 space-y-0">
+      <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="flex-1 relative">
+        <a v-if="index == cursor" href="#" class="flex flex-col border-l-4 border-red-600 py-2 pl-4 border-l-0 border-b-4 pl-0 pb-2" aria-current="step" @click="select(index)">
           <span class="text-base font-semibold text-red-600">{{ $t(step.name) }}</span>
         </a>
-        <a v-else href="#" class="group flex flex-col border-l-4 border-transparent py-2 pl-4 hover:border-gray-900 md:border-l-0 md:border-b-4 md:pl-0 md:pb-2" @click="select(index)">
+        <a v-else href="#" class="group flex flex-col border-l-4 border-transparent py-2 pl-4 hover:border-gray-900 border-l-0 border-b-4 pl-0 pb-2" @click="select(index)">
           <span class="text-base font-semibold text-red-600 group-hover:text-gray-900">{{ $t(step.name) }}</span>
         </a>
       </li>
@@ -157,14 +157,14 @@ function next() {
 
 <style scoped>
 .complete {
-  @apply flex flex-col border-l-4 border-red-600 py-2 pl-4 hover:border-red-800 md:border-l-0 md:border-t-4 md:pb-0 md:pl-0 md:pt-4;
+  @apply flex flex-col border-b-4 border-red-600 py-2 pl-4 hover:border-red-800 pb-2 pl-0 pt-4;
 }
 
 .current {
-  @apply flex flex-col border-l-4 border-red-600 py-2 pl-4 md:border-l-0 md:border-t-4 md:pb-0 md:pl-0 md:pt-4;
+  @apply flex flex-col border-b-4 border-red-600 py-2 pl-4 pb-2 pl-0 pt-4;
 }
 
 .upcoming {
-  @apply flex flex-col border-l-4 border-gray-200 py-2 pl-4 hover:border-gray-900 md:border-l-0 md:border-t-4 md:pb-0 md:pl-0 md:pt-4;
+  @apply flex flex-col border-b-4 border-gray-200 py-2 pl-4 hover:border-gray-900 pb-2 pl-0 pt-4;
 }
 </style>
