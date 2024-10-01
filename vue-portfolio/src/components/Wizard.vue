@@ -130,12 +130,12 @@ function next() {
     </ol>
   </nav> 
 
-  <div v-for="(step, index) in visibleSteps" :key="$t(step.name)" v-show="index == cursor">
+  <div v-for="(step, index) in visibleSteps" :key="$t(step.name)" v-show="index == cursor" class="h-[28rem]">
     <component :is="step.component" v-model="forwardedModelValue" :errors="errors" @onStepEvent="$emit('onStepEvent', $event)"></component>
   </div>
 
   <div class="flex">
-    <button type="button" class="flex-none p-1.5 text-red-600" title="Anterior" @click="previous" v-show="cursor > 0">
+    <button type="button" class="flex-none p-1.5 text-red-600" title="Anterior" @click="previous" :class="cursor > 0 ? 'visible': 'invisible'">
       <ChevronLeftIcon class="h-8 w-8" aria-hidden="true" />
     </button>
     
@@ -149,7 +149,7 @@ function next() {
       </Button> 
     </div>
 
-    <button type="button" class="flex-none p-1.5 text-red-600" title="Siguiente" @click="next" v-show="cursor < steps.length - 1">
+    <button type="button" class="flex-none p-1.5 text-red-600" title="Siguiente" @click="next" :class="cursor < steps.length - 1 ? 'visible' : 'invisible'">
       <ChevronRightIcon class="h-8 w-8" aria-hidden="true" />
     </button>
   </div>
