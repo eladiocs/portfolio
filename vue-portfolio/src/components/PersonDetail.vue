@@ -33,7 +33,7 @@ const person = computed({
       <p class="mt-1 text-sm leading-6 text-gray-600">
         A continuación, rellene los campos relativos al nombre de la persona, email y ciudad:
       </p>
-      <div class="mt-2 rounded-lg bg-white px-4 py-5 sm:px-6">
+      <div class="mt-2 rounded-lg bg-white px-4 pt-3 pb-5 sm:px-6">
         <div class="space-y-3">
           <FormElement :type="FormElementType.TEXT" v-model="person.name" field="name" label="Nombre" :uppercase="false" :errors="errors" />
           <FormElement :type="FormElementType.TEXT" v-model="person.email" field="email" label="Email" :uppercase="false" :errors="errors" />
