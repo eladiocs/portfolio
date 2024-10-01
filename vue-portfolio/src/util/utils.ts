@@ -20,6 +20,11 @@ function getObjectProperty(object: any, property: string) {
   return value
 }
 
+function isValidEmail(email: string) {
+  const emailRegex = new RegExp(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)
+  return emailRegex.test(email)
+}
+
 function isValidDate(date: string | Date) {
   const dateObject = isString(date) ? new Date(date) : date as Date
   return !isNaN(dateObject.getTime());
@@ -106,4 +111,4 @@ function formatToPercentage(numberStr: string) {
   return numberStr
 }
 
-export { getObjectProperty, isValidDate, formatDate, parseDate, formatToCurrency, formatToPercentage }
+export { getObjectProperty, isValidDate, formatDate, parseDate, formatToCurrency, formatToPercentage, isValidEmail }

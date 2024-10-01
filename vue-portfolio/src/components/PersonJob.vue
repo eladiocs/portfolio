@@ -35,8 +35,8 @@ const person = computed({
       </p>
       <div class="mt-6 rounded-lg bg-white px-4 py-5 sm:px-6">
         <div class="border-r border-gray-900/10 sm:border-none pr-4 sm:pr-1">
-          <div class="space-y-4">
-            <FormElement :type="FormElementType.TEXT" v-model="person.job" field="job" label="Empleo" :uppercase="false" :errors="errors" />
+          <div class="space-y-6">
+            <FormElement :type="FormElementType.TEXT" v-model="person.job" field="jobData.job" label="Empleo" :uppercase="false" :errors="errors" />
             <FormElement :type="FormElementType.CHECKBOX" v-model="person.open" field="open" label="¿Busca empleo?" :errors="errors"/>
           </div>
         </div>
