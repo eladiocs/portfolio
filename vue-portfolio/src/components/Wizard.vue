@@ -130,7 +130,7 @@ function next() {
     </ol>
   </nav> 
 
-  <div v-for="(step, index) in visibleSteps" :key="$t(step.name)" v-show="index == cursor" class="h-[30rem]">
+  <div v-for="(step, index) in visibleSteps" :key="$t(step.name)" v-show="index == cursor" class="h-[27rem]">
     <component :is="step.component" v-model="forwardedModelValue" :errors="errors" @onStepEvent="$emit('onStepEvent', $event)"></component>
   </div>
 

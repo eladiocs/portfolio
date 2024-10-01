@@ -28,12 +28,12 @@ const person = computed({
 
 <template>
   <form>
-    <div class="py-10 text-sm">
+    <div class="py-4 text-sm">
       <h2 class="text-base font-semibold leading-7 text-gray-900">Condición laboral</h2>
       <p class="mt-1 text-sm leading-6 text-gray-600">
         A continuación, rellene los campos relativos al empleo de la persona y a si está o no buscando empleo:
       </p>
-      <div class="mt-6 rounded-lg bg-white px-4 py-5 sm:px-6">
+      <div class="mt-2 rounded-lg bg-white px-4 py-5 sm:px-6">
         <div class="border-r border-gray-900/10 sm:border-none pr-4 sm:pr-1">
           <div class="space-y-6">
             <FormElement :type="FormElementType.TEXT" v-model="person.job" field="jobData.job" label="Empleo" :uppercase="false" :errors="errors" />

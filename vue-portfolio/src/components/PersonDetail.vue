@@ -28,14 +28,14 @@ const person = computed({
 
 <template>
   <form>
-    <div class="py-10 text-sm">
+    <div class="py-4 text-sm">
       <h2 class="text-base font-semibold leading-7 text-gray-900">Detalles personales</h2>
       <p class="mt-1 text-sm leading-6 text-gray-600">
         A continuación, rellene los campos relativos al nombre de la persona, email y ciudad:
       </p>
-      <div class="mt-6 rounded-lg bg-white px-4 py-5 sm:px-6">
+      <div class="mt-2 rounded-lg bg-white px-4 py-5 sm:px-6">
         <div class="border-r border-gray-900/10 sm:border-none pr-4 sm:pr-1">
-          <div class="space-y-4">
+          <div class="space-y-3">
             <FormElement :type="FormElementType.TEXT" v-model="person.name" field="name" label="Nombre" :uppercase="false" :errors="errors" />
             <FormElement :type="FormElementType.TEXT" v-model="person.email" field="email" label="Email" :uppercase="false" :errors="errors" />
             <FormElement :type="FormElementType.TEXT" v-model="person.city" field="city" label="Ciudad" :uppercase="false" :errors="errors" />

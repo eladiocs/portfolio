@@ -74,7 +74,7 @@ function isValidString(str: string | undefined | null): boolean {
         <div class="panel">
 
           <div class="overflow-hidden">
-            <div class="px-4 py-5 sm:px-6"> 
+            <div class="px-4 py-2 sm:px-6"> 
               <div class="-ml-4 -mt-2 flex flex-wrap items-top justify-between sm:flex-nowrap">
                 <div class="ml-4 flex-1">
                   <h3 class="text-xl font-semibold leading-6 text-gray-900">{{ title }}</h3>
@@ -89,7 +89,7 @@ function isValidString(str: string | undefined | null): boolean {
               </div>
             </div>
 
-            <div class="px-4 py-5 sm:p-6">
+            <div class="px-4">
               <slot></slot>
             </div>
           </div>          

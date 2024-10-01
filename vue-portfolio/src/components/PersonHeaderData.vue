@@ -20,7 +20,7 @@ const person = computed({
 </script>
 
 <template>
-  <div class="flex items-center mt-4">
+  <div class="flex items-center mt-2">
     <div class="mr-4 flex-shrink-0">      
       <span class="inline-block h-20 w-20 overflow-hidden rounded-full bg-gray-100">
         <svg class="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">
