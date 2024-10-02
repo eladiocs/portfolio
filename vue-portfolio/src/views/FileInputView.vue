@@ -9,7 +9,7 @@ import { InformationCircleIcon, TrashIcon, PencilSquareIcon } from '@heroicons/v
 import {  
   PlusIcon,
   EllipsisVerticalIcon,
-} from '@heroicons/vue/24/outline'
+} from '@heroicons/vue/20/solid'
 
 const fileInput = ref<any>(null);
 const files = ref<File[]>([]);
@@ -54,8 +54,8 @@ function onDelete(file: any) {
 <template>
   <div class="lg:w-1/2 sm:w-full">
     <div class="flex justify-between items-center">
-      <div class="mr-2">
-        <h1 class="text-base font-semibold text-gray-900 pb-2">Documentos</h1>
+      <div class="mr-2 mb-2">
+        <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">Documentos</h1>
         <p class="text-sm text-gray-700">Puede subir archivos tales como documentos o fotos:</p>
       </div>
       <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="onAddFile">

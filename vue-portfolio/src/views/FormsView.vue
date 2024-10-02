@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { Person } from '@/model/person'
-import { InformationCircleIcon, PlusIcon } from '@heroicons/vue/24/solid'
 import SidePanel from '../components/SidePanel.vue'
 import Wizard from '../components/Wizard.vue'
 import PersonHeaderData from '../components/PersonHeaderData.vue'
@@ -13,7 +12,7 @@ import { cloneDeep, isEmpty } from 'lodash'
 import { personValidator } from '@/validators/person-validator'
 
 import {
-  PencilSquareIcon, EllipsisVerticalIcon, TrashIcon
+  PencilSquareIcon, EllipsisVerticalIcon, TrashIcon, InformationCircleIcon, PlusIcon
 } from '@heroicons/vue/20/solid'
 
 const people = ref<Person[]>([])
@@ -109,9 +108,9 @@ async function onSave(personData: Person){
 
 <template>
   <div class="flex items-center justify-between">
-    <div class="mr-2">
-      <h1 class="text-base font-semibold leading-6 text-gray-900">Personas</h1>
-      <p class="mt-2 text-sm text-gray-700">Puede agregar personas al listado usando el wizard que abre el botón añadir.</p>
+    <div class="mr-2 mb-2">
+      <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">Personas</h1>
+      <p class="text-sm text-gray-700">Puede agregar personas al listado usando el wizard que abre el botón añadir.</p>
     </div>
     <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="add">
       <PlusIcon class="h-5 w-5"/>
