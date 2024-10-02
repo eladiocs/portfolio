@@ -3,13 +3,13 @@
 
 <template>
   <div class="grid grid-cols-3 gap-2 lg:w-2/3">
-    <div class="col-span-1">
+    <div class="col-span-1 flex flex-col justify-center">
       <p class="mb-2 text-sm lg:text-base leading-6">Contacto</p>
       <p class="my-1 text-xs lg:text-sm">+34 647 656 279</p>
       <p class="my-1 text-xs lg:text-sm">eladiocs_91<br>@hotmail.com</p>
       <p class="my-1 text-xs lg:text-sm">Estepa (Sevilla)</p>
     </div>
-    <div class="col-span-2">
+    <div class="col-span-2 flex flex-col justify-center">
       <div>
         <p class="mb-2 font-semibold text-lg lg:text-2xl leading-6">Eladio Carmona Sánchez</p>
         <p class="text-base font-medium lg:text-lg">Frontend developer</p>
