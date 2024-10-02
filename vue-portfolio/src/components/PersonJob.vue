@@ -28,7 +28,7 @@ const person = computed({
 
 <template>
   <form>
-    <div class="py-4 text-sm">
+    <div class="py-5 text-sm">
       <h2 class="text-base font-semibold leading-7 text-gray-900">Condición laboral</h2>
       <p class="mt-1 text-sm leading-6 text-gray-600">
         A continuación, rellene los campos relativos al empleo de la persona y a si está o no buscando empleo:

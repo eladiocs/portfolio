@@ -8,7 +8,7 @@ const returnedColor = ref<Color>({ name: 'amber', color:'bg-slate-100', textColo
 </script>
 
 <template>
-  <div class="lg:w-1/3 sm:w-full">
+  <div class="lg:w-1/3 sm:w-full mt-2">
     <div class="flex h-[8rem]">
       <div class="flex items-center text-center justify-center rounded-l-[1rem] px-6 py-2 w-[8rem] border border-gray-800" 
         :class="returnedColor.color ? [returnedColor.color, returnedColor.textColor] : 'bg-gray-200 text-gray-900'">

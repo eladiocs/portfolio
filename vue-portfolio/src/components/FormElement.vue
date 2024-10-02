@@ -410,7 +410,7 @@ const checkNumber = (event: KeyboardEvent) => {
 </script>
 
 <template>
-  <div>
+  <div class="relative">
     <label v-show="label && !([FormElementType.CHECKBOX, FormElementType.SWITCH, FormElementType.NULLABLE_SWITCH]).includes(type)" :for="field" class="block text-sm font-medium leading-6 text-gray-900 mb-2">{{ label }} <span v-if="required">*</span></label>
     <div class="relative">
       <div v-if="type === FormElementType.SELECT">
@@ -520,6 +520,6 @@ const checkNumber = (event: KeyboardEvent) => {
         </div>
       </div>
     </div>
-    <p v-show="errors[field]" v-for="(error, index) in errors[field]" :key="index" class="mt-1 text-xs text-red-600">{{ error }}</p>
+    <p v-show="errors[field]" v-for="(error, index) in errors[field]" :key="index" class="mt-1 text-xs text-red-600 absolute top-0 left-24">{{ error }}</p>
   </div>
 </template>
