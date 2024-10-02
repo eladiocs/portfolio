@@ -14,10 +14,15 @@ import {
 import {  
   XMarkIcon,
   HomeIcon,
-  UsersIcon,
-  UserGroupIcon,
-  EyeIcon,
-  BuildingLibraryIcon
+  DocumentMagnifyingGlassIcon,
+  ClipboardDocumentListIcon,
+  ArchiveBoxIcon,
+  CalendarDaysIcon,
+  Square3Stack3DIcon,
+  LinkIcon,
+  FolderPlusIcon,
+  TableCellsIcon,
+  NumberedListIcon
 } from '@heroicons/vue/24/outline'
 
 defineProps(['modelValue'])
@@ -36,27 +41,27 @@ const navigation = computed(() => [
   {
     name: 'COMPONENTES GENÉRICOS',
     children: [
-      { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
-      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
-      { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true }
+      { name: 'Colapsables', href: '/collapses', icon: ArchiveBoxIcon, visible: true },
+      { name: 'Calendario', href: '/calendar', icon: CalendarDaysIcon, visible: true },
+      { name: 'Selector de color', href: '/color-selector', icon: Square3Stack3DIcon, visible: true }
     ],
     visible: true
   },
   {
     name: 'COMPONENTES INPUT',
     children: [
-      { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
-      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true },
-      { name: 'Dropdown avanzado', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
+      { name: 'Rich editor', href: '/rich-editor', icon: LinkIcon, visible: true },
+      { name: 'File uploader', href: '/file-input', icon: FolderPlusIcon, visible: true },
+      { name: 'Dropdown avanzado', href: '/drop-search-add', icon: DocumentMagnifyingGlassIcon, visible: true },
     ],
     visible: true
   },
   {
     name: 'COMPONENTES AVANZADOS',
     children: [
-      { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
-      { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
-      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: false },
+      { name: 'Formularios', href: '/forms', icon: ClipboardDocumentListIcon, visible: true },
+      { name: 'Tabla', href: '/table', icon: TableCellsIcon, visible: true },
+      { name: 'Histórico', href: '/history', icon: NumberedListIcon, visible: false },
     ],
     visible: true
   }

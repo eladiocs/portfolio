@@ -10,6 +10,9 @@ import {
   ChevronRightIcon, ChevronLeftIcon
 } from '@heroicons/vue/20/solid'
 
+dayjs.extend(isToday)
+setDayJsLocale()
+
 const viewDate = ref(dayjs(new Date()))
 const cambridgeCalendarDates = ref<CambridgeCalendarDate[]>()
 
@@ -20,8 +23,6 @@ const daystoPrepend = computed(() => {
   return Array.from(new Array(daysToFirstDay).keys())
 })
 
-dayjs.extend(isToday)
-setDayJsLocale()
 const shiftMonth = function (amount: number) {
   viewDate.value = viewDate.value.add(amount, 'month')
   refreshCambridgeCalendarDates()
