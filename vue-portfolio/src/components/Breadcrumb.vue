@@ -14,7 +14,9 @@ const routeDisplayNames = computed(() => {
     "table": "Tabla con filtrado",
     "forms": "Formularios",
     "file-input": "Cargador de archivos",
-    "drop-search-add": "Desplegable con búsqueda y añadido"
+    "drop-search-add": "Desplegable con búsqueda y añadido",
+    "calendar": "Calendario",
+    "history": "Histórico de estados y fechas"
   } as Record<string, string>
 })
 

@@ -13,27 +13,27 @@
       <div>
         <p class="mb-2 font-semibold text-lg lg:text-2xl leading-6">Eladio Carmona Sánchez</p>
         <p class="text-base font-medium lg:text-lg">Frontend developer</p>
-        <p class="mt-1 text-xs lg:text-sm">Vue 3, Tailwind CSS, TypeScript, HTML, CSS, jQuery, JavaScript, Git, Bootstrap</p>
+        <p class="mt-1 text-xs lg:text-sm">Vue 3, Tailwind CSS, TypeScript, HTML, CSS, JavaScript, jQuery, Bootstrap, XSL, Git, Azure Devops</p>
       </div>
     </div>
   </div>
   <h1 class="mt-4 mb-2 font-semibold text-base lg:text-lg">Experiencia laboral</h1>
   <div>
-    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1 inline-block">Frontend developer</p>
+    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1">Frontend developer</p>
     <p class="text-sm font-medium lg:text-base leading-6 px-1">Ms2s Innovación (Granada), Ago 2022 - Presente</p>
     <p class="text-sm lg:text-base leading-6 px-1">Desarrollando interfaces principalmente de administración y gestión para aplicaciones web educacionales 
       con Vue 3, TypeScript, Tailwind CSS y HTML.
     </p>
   </div>
   <div class="mt-4">
-    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1 inline-block">Salesforce developer (Becario)</p>
+    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1">Salesforce developer (Becario)</p>
     <p class="text-sm font-medium lg:text-base leading-6 px-1">NTT Data (Sevilla), Abr 2022 – Jun 2022</p>
     <p class="text-sm lg:text-base leading-6 px-1">Creando una aplicación de gestión de recursos humanos. Desarrollando interfaces 
       personalizadas con Lightning web components.
     </p>
   </div>
   <div class="mt-4">
-    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1 inline-block">Técnico SIG</p>
+    <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1">Técnico SIG</p>
     <p class="text-sm font-medium lg:text-base leading-6 px-1">Scottish and Southern Energy (Reading, UK), Mar 2020 - Feb 2022</p>
     <p class="text-sm lg:text-base leading-6 px-1">Creando aplicaciones de web mapping con Leaflet. Digitalizando activos de la red eléctrica en 
       un software de sistemas de información geográfico (SIG).

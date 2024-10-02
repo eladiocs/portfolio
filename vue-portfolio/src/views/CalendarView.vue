@@ -61,7 +61,7 @@ refreshCambridgeCalendarDates()
       <div id="main-calendar" class="rounded-[1rem]">
         <h2 class="text-base font-semibold leading-7 text-gray-900 mb-5">Calendario</h2>
         <div class="border border-gray-300 rounded-[1rem]">
-          <div class="flex justify-between p-2 rounded-t-[1rem] bg-gray-800">
+          <div class="flex justify-between p-2 rounded-t-[1rem] bg-sky-950">
             <button :title="$t('comp.CambridgeCalendar.previous')">
               <ChevronLeftIcon class="h-5 w-5 text-white cursor-pointer" @click="shiftMonth(-1)"/>
             </button>
