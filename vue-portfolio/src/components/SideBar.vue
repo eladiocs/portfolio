@@ -34,28 +34,28 @@ router.beforeEach(() => {
 
 const navigation = computed(() => [
   {
-    name: 'COMPONENTES A',
+    name: 'COMPONENTES GENÉRICOS',
     children: [
       { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
-      { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
-      { name: 'Drop-search-add', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
+      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
+      { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true }
     ],
     visible: true
   },
   {
-    name: 'COMPONENTES B',
+    name: 'COMPONENTES INPUT',
     children: [
-      { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
       { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
-      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true }
+      { name: 'File uploader', href: '/file-input', icon: UserGroupIcon, visible: true },
+      { name: 'Dropdown avanzado', href: '/drop-search-add', icon: UserGroupIcon, visible: true },
     ],
     visible: true
   },
   {
-    name: 'COMPONENTES C',
+    name: 'COMPONENTES AVANZADOS',
     children: [
       { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
-      { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
+      { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
       { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
     ],
     visible: true
