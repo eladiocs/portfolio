@@ -34,7 +34,7 @@ router.beforeEach(() => {
 
 const navigation = computed(() => [
   {
-    name: 'SECCIÓN 1',
+    name: 'COMPONENTES A',
     children: [
       { name: 'Colapsables', href: '/collapses', icon: UsersIcon, visible: true },
       { name: 'Selector de color', href: '/color-selector', icon: UserGroupIcon, visible: true },
@@ -43,7 +43,7 @@ const navigation = computed(() => [
     visible: true
   },
   {
-    name: 'SECCIÓN 2',
+    name: 'COMPONENTES B',
     children: [
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
       { name: 'Rich editor', href: '/rich-editor', icon: UserGroupIcon, visible: true },
@@ -52,7 +52,7 @@ const navigation = computed(() => [
     visible: true
   },
   {
-    name: 'SECCIÓN 3',
+    name: 'COMPONENTES C',
     children: [
       { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
       { name: 'Calendario', href: '/calendar', icon: UserGroupIcon, visible: true },
