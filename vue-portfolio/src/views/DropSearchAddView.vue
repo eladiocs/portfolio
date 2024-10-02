@@ -57,49 +57,43 @@ function onSelectRegionFilter(regionFilter: any) {
         </DropSearchAdd>
       </div>
     </div>
-    <div class="px-4 sm:px-6 lg:px-6">
-      <div class="mt-6 flow-root">
-        <div class="-mx-4 -my-2 overflow-visible sm:-mx-6 lg:-mx-8">
-          <div class="inline-block min-w-full py-2 align-middle lg:px-4">
-            <table class="min-w-full divide-y divide-gray-300">
-              <thead>
-                <tr>
-                  <th scope="col" class="w-4/12 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">CCAA</th>
-                  <th scope="col" class="w-1/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
-                  <th scope="col" class="w-7/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Descripción</th>
-                </tr>
-              </thead>
-              <tbody v-if="selectedRegions.length > 0" class="divide-y divide-gray-200">
-                <tr v-for="(regionFilter, index) in selectedRegions" :key="index">
-                  <td class="whitespace-normal py-3 pl-4 pr-3 text-sm font-medium text-gray-900">{{ regionFilter.name }}</td>
-                  <td>
-                    <DropDown v-if="dropdownMenuItems.length > 0" :object="regionFilter" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onDeleteRegion="onDeleteRegion">
-                      <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
-                    </DropDown>
-                  </td>
-                  <td class="whitespace-normal px-3 py-4 text-sm text-gray-500">{{ regionFilter.description }}</td>
-                </tr>
-              </tbody>
-              <tbody v-else class="divide-y divide-gray-200">
-                <tr>
-                  <td colspan="3" class="whitespace-normal py-3 pl-4 pr-3 text-sm text-gray-900">
-                    <div class="rounded-md bg-blue-50 p-4">
-                      <div class="flex">
-                        <div class="flex-shrink-0">
-                          <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
-                        </div>
-                        <div class="ml-3 flex-1 md:flex md:justify-between">
-                          <p class="text-sm text-blue-700">No ha seleccionado ninguna comunidad autónoma.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <div class="overflow-visible mt-4">
+      <table class="min-w-full divide-y divide-gray-300">
+        <thead>
+          <tr>
+            <th scope="col" class="w-4/12 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">CCAA</th>
+            <th scope="col" class="w-1/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
+            <th scope="col" class="w-7/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Descripción</th>
+          </tr>
+        </thead>
+        <tbody v-if="selectedRegions.length > 0" class="divide-y divide-gray-200">
+          <tr v-for="(regionFilter, index) in selectedRegions" :key="index">
+            <td class="whitespace-normal py-3 pl-4 pr-3 text-sm font-medium text-gray-900">{{ regionFilter.name }}</td>
+            <td>
+              <DropDown v-if="dropdownMenuItems.length > 0" :object="regionFilter" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onDeleteRegion="onDeleteRegion">
+                <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
+              </DropDown>
+            </td>
+            <td class="whitespace-normal px-3 py-4 text-sm text-gray-500">{{ regionFilter.description }}</td>
+          </tr>
+        </tbody>
+        <tbody v-else class="divide-y divide-gray-200">
+          <tr>
+            <td colspan="3" class="whitespace-normal py-3 pl-4 pr-3 text-sm text-gray-900">
+              <div class="rounded-md bg-blue-50 p-4">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
+                  </div>
+                  <div class="ml-3 flex-1 md:flex md:justify-between">
+                    <p class="text-sm text-blue-700">No ha seleccionado ninguna comunidad autónoma.</p>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>

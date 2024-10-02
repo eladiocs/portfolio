@@ -108,16 +108,16 @@ async function onSave(personData: Person){
 
 <template>
   <div class="flex items-center justify-between">
-    <div class="mr-2 mb-2">
+    <div>
       <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">Personas</h1>
       <p class="text-sm text-gray-700">Puede agregar personas al listado usando el wizard que abre el botón añadir.</p>
     </div>
-    <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="add">
+    <button type="button" class="ml-4 mt-4 block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="add">
       <PlusIcon class="h-5 w-5"/>
     </button>
   </div>
   <div class="px-4 py-3">
-    <div class="mt-4 flow-root">
+    <div class="mt-2 flow-root">
       <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
         <div class="inline-block min-w-full py-2 align-middle lg:px-4">
           <div v-show="people.length > 0">

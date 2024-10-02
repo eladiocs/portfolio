@@ -103,10 +103,10 @@ function next() {
     <ol v-if="!tabMode" role="list" class="flex space-x-8 items-center">
       <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="flex-1 relative">
         <a v-if="index < cursor" href="#" class="group complete" @click="select(index)">
-          <span class="text-base font-medium text-red-600 group-hover:text-red-800">{{ $t(step.name) }}</span>          
+          <span class="text-base font-medium text-sky-800 group-hover:text-sky-950">{{ $t(step.name) }}</span>          
         </a>
         <a v-else-if="index == cursor" href="#" class="current" aria-current="step" @click="select(index)">
-          <span class="text-base font-semibold text-red-600">{{ $t(step.name) }}</span>
+          <span class="text-base font-semibold text-sky-800">{{ $t(step.name) }}</span>
         </a>
         <a v-else href="#" class="group upcoming" @click="select(index)">
           <span class="text-base font-medium text-gray-500 group-hover:text-gray-900">{{ $t(step.name) }}</span>          
@@ -120,11 +120,11 @@ function next() {
     <!-- TABS -->
     <ol v-else role="list" class="space-y-4 flex space-x-8 space-y-0">
       <li v-for="(step, index) in visibleSteps" :key="$t(step.name)" class="flex-1 relative">
-        <a v-if="index == cursor" href="#" class="flex flex-col border-l-4 border-red-600 py-2 pl-4 border-l-0 border-b-4 pl-0 pb-2" aria-current="step" @click="select(index)">
-          <span class="text-base font-semibold text-red-600">{{ $t(step.name) }}</span>
+        <a v-if="index == cursor" href="#" class="flex flex-col border-l-4 border-sky-800 py-2 pl-4 border-l-0 border-b-4 pl-0 pb-2" aria-current="step" @click="select(index)">
+          <span class="text-base font-semibold text-sky-800">{{ $t(step.name) }}</span>
         </a>
         <a v-else href="#" class="group flex flex-col border-l-4 border-transparent py-2 pl-4 hover:border-gray-900 border-l-0 border-b-4 pl-0 pb-2" @click="select(index)">
-          <span class="text-base font-semibold text-red-600 group-hover:text-gray-900">{{ $t(step.name) }}</span>
+          <span class="text-base font-semibold text-sky-800 group-hover:text-gray-900">{{ $t(step.name) }}</span>
         </a>
       </li>
     </ol>
@@ -135,21 +135,16 @@ function next() {
   </div>
 
   <div class="flex">
-    <button type="button" class="flex-none p-1.5 text-red-600" title="Anterior" @click="previous" :class="cursor > 0 ? 'visible': 'invisible'">
+    <button type="button" class="flex-none p-1.5 text-sky-950" title="Anterior" @click="previous" :class="cursor > 0 ? 'visible': 'invisible'">
       <ChevronLeftIcon class="h-8 w-8" aria-hidden="true" />
     </button>
     
-    <div class="grow flex justify-center">
-      <Button v-if="saveButtonVisible" :semantic="Semantic.PRIMARY" class="mr-2 w-24 h-10" @click="$emit('onSave', forwardedModelValue)">          
-        {{ saveButtonText }}
-      </Button>       
-      
-      <Button :semantic="Semantic.DARK" @click="$emit('onCancel', $event)" class="w-24 h-10">          
-        Cancelar
-      </Button> 
+    <div class="grow flex justify-center">     
+      <button type="button" class="mr-2 block rounded-md bg-amber-200 px-3 py-2 text-center text-sm font-semibold text-black shadow-sm hover:bg-amber-400" @click="$emit('onCancel', $event)">Cancelar</button>
+      <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" @click="$emit('onSave', forwardedModelValue)">{{ saveButtonText }}</button>
     </div>
 
-    <button type="button" class="flex-none p-1.5 text-red-600" title="Siguiente" @click="next" :class="cursor < steps.length - 1 ? 'visible' : 'invisible'">
+    <button type="button" class="flex-none p-1.5 text-sky-950" title="Siguiente" @click="next" :class="cursor < steps.length - 1 ? 'visible' : 'invisible'">
       <ChevronRightIcon class="h-8 w-8" aria-hidden="true" />
     </button>
   </div>
@@ -157,11 +152,11 @@ function next() {
 
 <style scoped>
 .complete {
-  @apply flex flex-col border-b-4 border-red-600 py-2 pl-4 hover:border-red-800 pb-2 pl-0 pt-4;
+  @apply flex flex-col border-b-4 border-sky-800 py-2 pl-4 hover:border-sky-950 pb-2 pl-0 pt-4;
 }
 
 .current {
-  @apply flex flex-col border-b-4 border-red-600 py-2 pl-4 pb-2 pl-0 pt-4;
+  @apply flex flex-col border-b-4 border-sky-800 py-2 pl-4 pb-2 pl-0 pt-4;
 }
 
 .upcoming {
