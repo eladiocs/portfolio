@@ -56,7 +56,7 @@ const navigation = computed(() => [
     children: [
       { name: 'Formularios', href: '/forms', icon: BuildingLibraryIcon, visible: true },
       { name: 'Tabla', href: '/table', icon: EyeIcon, visible: true },
-      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: true },
+      { name: 'Histórico', href: '/history', icon: UserGroupIcon, visible: false },
     ],
     visible: true
   }

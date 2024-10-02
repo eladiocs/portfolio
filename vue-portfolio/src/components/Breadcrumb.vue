@@ -16,7 +16,7 @@ const routeDisplayNames = computed(() => {
     "file-input": "Cargador de archivos",
     "drop-search-add": "Desplegable con búsqueda y añadido",
     "calendar": "Calendario",
-    "history": "Histórico de estados y fechas"
+    "history": "Histórico de estados"
   } as Record<string, string>
 })
 
