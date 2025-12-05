@@ -13,7 +13,7 @@
       <div>
         <p class="mb-2 font-semibold text-lg lg:text-2xl leading-6">Eladio Carmona Sánchez</p>
         <p class="text-base font-medium lg:text-lg">Frontend developer</p>
-        <p class="mt-1 text-xs lg:text-sm">Vue 3, Tailwind CSS, TypeScript, HTML, CSS, JavaScript, jQuery, Bootstrap, XSL, Git, Azure Devops</p>
+        <p class="mt-1 text-xs lg:text-sm">Vue, Tailwind CSS, TypeScript, HTML, CSS, JavaScript, jQuery, Bootstrap, Git, Docker, Node, Python</p>
       </div>
     </div>
   </div>
@@ -21,9 +21,7 @@
   <div>
     <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1">Frontend developer</p>
     <p class="text-sm font-medium lg:text-base leading-6 px-1">Ms2s Innovación (Granada), Ago 2022 - Presente</p>
-    <p class="text-sm lg:text-base leading-6 px-1">Desarrollando interfaces principalmente de administración y gestión para aplicaciones web educacionales 
-      con Vue 3, TypeScript, Tailwind CSS y HTML.
-    </p>
+    <p class="text-sm lg:text-base leading-6 px-1">Desarrollando interfaces de usuario en aplicaciones web educacionales.</p>
   </div>
   <div class="mt-4">
     <p class="text-sm font-medium lg:text-base leading-6 bg-sky-950 text-white px-1">Salesforce developer (Becario)</p>
