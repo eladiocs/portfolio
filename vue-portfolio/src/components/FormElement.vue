@@ -127,7 +127,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue', 'onInput', 'onChange'])
+const emit = defineEmits(['update:modelValue', 'onInput', 'onChange', 'onClick'])
 
 const autocompleteText = ref<string>()
 
@@ -507,7 +507,7 @@ const checkNumber = (event: KeyboardEvent) => {
       <div v-else-if="type === FormElementType.FILE">
         <div class="flex items-center">
           <input type="text" v-model="formElementValue" :id="field" :disabled="true" :placeholder="placeholder" :class="{'uppercase': uppercase}" class="block w-full rounded-l-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-800 sm:text-sm sm:leading-6" />
-          <button type="button" class="rounded-r-md px-6 py-2 text-sm font-semibold shadow-sm bg-stone-200 text-black hover:bg-stone-300" @click="$emit('onInput')">
+          <button type="button" class="rounded-r-md px-6 py-2 text-sm font-semibold shadow-sm bg-stone-200 text-black hover:bg-stone-300" @click="$emit('onClick')">
             <span class="uppercase">{{ $t('Global.upload') }}</span>
           </button>
         </div>

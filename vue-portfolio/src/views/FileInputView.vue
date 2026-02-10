@@ -32,8 +32,7 @@ const onAddFile = () => {
   fileUploadDialogVisible.value = true
 };
 
-const onUploadFileButtonClick = (val: File) => {
-  file.value = val
+const onUploadFileButtonClick = () => {
   fileInput.value = document.querySelector('input[type="file"]');
   if (fileInput.value) {
     fileInput.value.click();
