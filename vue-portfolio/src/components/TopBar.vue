@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Breadcrumb from '@/components/Breadcrumb.vue'
-import fotocv from '@/assets/fotocv.jpg'
+import fotocv from '@/assets/foto.jpg'
 import { useRoute } from 'vue-router'
 
 const route = useRoute();
