@@ -13,7 +13,7 @@ if (!language) {
 }
 
 const isEnglish = computed(() => language.value === 'en')
-const routeDisplayNames = computed(() => isEnglish.value
+const routeDisplayNames = computed<Record<string, string>>(() => isEnglish.value
   ? {
       collapses: 'Collapsible panels',
       'color-selector': 'Color selector',
