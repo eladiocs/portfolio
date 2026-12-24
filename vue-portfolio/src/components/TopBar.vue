@@ -26,7 +26,10 @@ if (!language) {
           :aria-label="language === 'en' ? 'Switch to Spanish' : 'Cambiar idioma a español'"
           @click="language = 'es'"
         >
-          <span aria-hidden="true">🇪🇸</span>
+          <svg aria-hidden="true" viewBox="0 0 30 20" class="inline-block h-5 w-5 rounded-sm align-middle">
+            <rect width="30" height="20" fill="#AA151B" />
+            <rect y="5" width="30" height="10" fill="#F1BF00" />
+          </svg>
           <span class="ml-1">ES</span>
         </button>
         <button
@@ -37,7 +40,13 @@ if (!language) {
           :aria-label="language === 'en' ? 'Change language to English' : 'Cambiar idioma a inglés'"
           @click="language = 'en'"
         >
-          <span aria-hidden="true">🇬🇧</span>
+          <svg aria-hidden="true" viewBox="0 0 30 20" class="inline-block h-5 w-5 rounded-sm align-middle">
+            <rect width="30" height="20" fill="#012169" />
+            <path d="M0 0 30 20M30 0 0 20" stroke="#FFFFFF" stroke-width="4" />
+            <path d="M0 0 30 20M30 0 0 20" stroke="#C8102E" stroke-width="2" />
+            <path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6" />
+            <path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="2" />
+          </svg>
           <span class="ml-1">EN</span>
         </button>
       </div>
