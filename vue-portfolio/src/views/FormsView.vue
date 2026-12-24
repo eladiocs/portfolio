@@ -10,6 +10,7 @@ import { WizardStepStatus } from '@/model/wizard-step-status'
 import DropDown from '../components/DropDown.vue'
 import { cloneDeep, isEmpty } from 'lodash'
 import { personValidator } from '@/validators/person-validator'
+import { useLanguage } from '@/util/use-language'
 
 import {
   PencilSquareIcon, EllipsisVerticalIcon, TrashIcon, InformationCircleIcon, PlusIcon
@@ -18,7 +19,16 @@ import {
 const people = ref<Person[]>([])
 const person = ref<Person>()
 const sidePanelVisible = ref<boolean>(false)
-const sidePanelTitle = ref<string>()
+const { language, isEnglish } = useLanguage()
+const sidePanelTitle = computed(() => {
+  if (!person.value) {
+    return undefined
+  }
+  if (person.value.id) {
+    return isEnglish.value ? 'Edit person' : 'Editar persona'
+  }
+  return isEnglish.value ? 'Add person' : 'Añadir persona'
+})
 const sidePanelDescription = ref<string>()
 const errors = ref<Object>({})
 const stepDetailStatus = ref<WizardStepStatus>(WizardStepStatus.UNVALIDATED)
@@ -35,14 +45,13 @@ people.value = [
 ]
 
 const steps = computed(() => [
-  { name: 'Detalles', component: PersonDetail, visible: true, status: stepDetailStatus.value },
-  { name: 'Empleo', component: PersonJob, visible: true, status: stepJobStatus.value }
+  { name: isEnglish.value ? 'Details' : 'Detalles', component: PersonDetail, visible: true, status: stepDetailStatus.value },
+  { name: isEnglish.value ? 'Employment' : 'Empleo', component: PersonJob, visible: true, status: stepJobStatus.value }
 ])
 
-const dropdownMenuItems = ref([
-  { name: 'Editar', icon: PencilSquareIcon, action: 'onEdit'},
-  { name: 'Eliminar', icon: TrashIcon, action: 'onDelete'},
-
+const dropdownMenuItems = computed(() => [
+  { name: isEnglish.value ? 'Edit' : 'Editar', icon: PencilSquareIcon, action: 'onEdit'},
+  { name: isEnglish.value ? 'Delete' : 'Eliminar', icon: TrashIcon, action: 'onDelete'},
 ])
 
 function add(){
@@ -89,7 +98,7 @@ function validateSteps(personData: Person) {
 }
 
 async function onSave(personData: Person){
-  errors.value = await personValidator.validate(personData)
+  errors.value = await personValidator.validate(personData, language.value)
   validateSteps(personData)
 
   if (isEmpty(errors.value)) {
@@ -109,10 +118,10 @@ async function onSave(personData: Person){
 <template>
   <div class="flex items-center justify-between">
     <div>
-      <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">Personas</h1>
-      <p class="text-sm text-gray-700">Puede agregar personas al listado usando el wizard que abre el botón añadir.</p>
+      <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">{{ isEnglish ? 'People' : 'Personas' }}</h1>
+      <p class="text-sm text-gray-700">{{ isEnglish ? 'Add people to the list using the wizard opened by the Add button.' : 'Puede agregar personas al listado usando el wizard que abre el botón añadir.' }}</p>
     </div>
-    <button type="button" class="ml-4 mt-4 block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="add">
+    <button type="button" class="ml-4 mt-4 block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" :title="isEnglish ? 'Add' : 'Añadir'" @click="add">
       <PlusIcon class="h-5 w-5"/>
     </button>
   </div>
@@ -124,25 +133,25 @@ async function onSave(personData: Person){
             <table class="min-w-full divide-y divide-gray-300">
               <thead>
                 <tr>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Nombre</th>
+                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Name' : 'Nombre' }}</th>
                   <th scope="col" class="w-1/12 px-3 py-3.5 text-left text-sm font-semibold text-gray-900"></th>
-                  <th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Busca empleo</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Profesión</th>
+                  <th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Looking for work' : 'Busca empleo' }}</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Profession' : 'Profesión' }}</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Email</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ciudad</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'City' : 'Ciudad' }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
                 <tr v-for="person in people" :key="person.email">
                   <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ person.name }}</td>
                   <td>
-                    <DropDown v-if="dropdownMenuItems.length > 0" :object="person" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onEdit="edit(person)" @onDelete="onDelete">
+                    <DropDown v-if="dropdownMenuItems.length > 0" :object="person" :dropdownMenuItems="dropdownMenuItems" :title="isEnglish ? 'Actions' : 'Acciones'" @onEdit="edit(person)" @onDelete="onDelete">
                       <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
                     </DropDown>
                   </td>
                   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                    <div v-if="person.open">Sí</div>
-                    <div v-else>No</div>
+                    <div v-if="person.open">{{ isEnglish ? 'Yes' : 'Sí' }}</div>
+                    <div v-else>{{ isEnglish ? 'No' : 'No' }}</div>
                   </td>
                   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.job }}</td>
                   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.email }}</td>
@@ -158,7 +167,7 @@ async function onSave(personData: Person){
                 <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
               </div>
               <div class="ml-3 flex-1 md:flex md:justify-between">
-                <p class="text-sm text-blue-700">No se han encontrado personas.</p>
+                <p class="text-sm text-blue-700">{{ isEnglish ? 'No people found.' : 'No se han encontrado personas.' }}</p>
               </div>
             </div>
           </div>
@@ -169,6 +178,6 @@ async function onSave(personData: Person){
 
 
   <SidePanel v-model="person" v-model:visible="sidePanelVisible" :title="sidePanelTitle" :description="sidePanelDescription" :headerComponent="PersonHeaderData">
-    <Wizard v-model="person" :steps="steps" saveButtonText="Guardar" :errors="errors" @onCancel="sidePanelVisible = false" @onSave="onSave"/>    
+    <Wizard v-model="person" :steps="steps" :saveButtonText="isEnglish ? 'Save' : 'Guardar'" :errors="errors" @onCancel="sidePanelVisible = false" @onSave="onSave"/>
   </SidePanel>
 </template>

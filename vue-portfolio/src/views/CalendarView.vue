@@ -1,20 +1,24 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { CambridgeCalendarDate } from '@/model/cambridge-calendar-date'
 import dayjs from 'dayjs'
-import i18n  from '@/i18n'
 import isToday from 'dayjs/plugin/isToday'
-import localeES from 'dayjs/locale/es'
-import localeEn from 'dayjs/locale/en'
+import 'dayjs/locale/es'
+import 'dayjs/locale/en'
+import { useLanguage } from '@/util/use-language'
 import {
   ChevronRightIcon, ChevronLeftIcon
 } from '@heroicons/vue/20/solid'
 
 dayjs.extend(isToday)
-setDayJsLocale()
 
 const viewDate = ref(dayjs(new Date()))
 const cambridgeCalendarDates = ref<CambridgeCalendarDate[]>()
+const { language, isEnglish } = useLanguage()
+
+watch(language, (locale) => {
+  dayjs.locale(locale)
+}, { immediate: true })
 
 const daystoPrepend = computed(() => {
   const startOfMonth = viewDate.value.startOf("month")
@@ -28,14 +32,12 @@ const shiftMonth = function (amount: number) {
   refreshCambridgeCalendarDates()
 }
 
-function setDayJsLocale() {
-  const locales = {'es': localeES, 'en': localeEn} as {[key: string]: ILocale}
-  const dayJsLocale = Object.prototype.hasOwnProperty.call(locales, i18n.global.locale.value) ? locales[i18n.global.locale.value] : locales['en']
-  dayjs.locale(dayJsLocale)
-}
-
-const weekDays = [ 'Lunes',  'Martes',  'Miércoles',  'Jueves',  'Viernes',  'Sábado',  'Domingo' ]
-const weekDaysShort = [ 'Lu',  'Ma',  'Mi',  'Ju',  'Vi',  'Sá',  'Do' ]
+const weekDays = computed(() => language.value === 'en'
+  ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+  : ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'])
+const weekDaysShort = computed(() => language.value === 'en'
+  ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  : ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'])
 
 
 function refreshCambridgeCalendarDates() {
@@ -60,14 +62,14 @@ refreshCambridgeCalendarDates()
   <div class="grid gap-4 grid-cols-12">
     <div class="col-span-12 lg:col-span-9">
       <div id="main-calendar" class="rounded-[1rem]">
-        <h2 class="text-base font-semibold leading-7 text-gray-900 mb-5">Calendario</h2>
+        <h2 class="text-base font-semibold leading-7 text-gray-900 mb-5">{{ isEnglish ? 'Calendar' : 'Calendario' }}</h2>
         <div class="border border-gray-300 rounded-[1rem]">
           <div class="flex justify-between p-2 rounded-t-[1rem] bg-sky-950">
-            <button :title="$t('comp.CambridgeCalendar.previous')">
+            <button :title="isEnglish ? 'Previous month' : 'Mes anterior'">
               <ChevronLeftIcon class="h-5 w-5 text-white cursor-pointer" @click="shiftMonth(-1)"/>
             </button>
             <span class="text-base capitalize text-white">{{ viewDate.format('MMMM YYYY') }}</span>
-            <button :title="$t('comp.CambridgeCalendar.next')">
+            <button :title="isEnglish ? 'Next month' : 'Mes siguiente'">
               <ChevronRightIcon class="h-5 w-5 text-white cursor-pointer" @click="shiftMonth(1)"/>
             </button>
           </div>

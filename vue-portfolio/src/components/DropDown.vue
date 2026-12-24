@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 
-defineProps(['object', 'dropdownMenuItems'])
+defineProps(['object', 'dropdownMenuItems', 'title'])
 
 </script>
 
 <template>
 <Menu as="div" class="relative inline-block text-left">
     <div>
-      <MenuButton>
+      <MenuButton :aria-label="title">
         <slot></slot>
       </MenuButton>
     </div>

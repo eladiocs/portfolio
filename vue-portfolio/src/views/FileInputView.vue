@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import type { File } from '@/model/file'
 import DropDown from '@/components/DropDown.vue'
 import UploadFileDialog from '@/components/UploadFileDialog.vue'
+import { useLanguage } from '@/util/use-language'
 
 import { InformationCircleIcon, TrashIcon, PencilSquareIcon } from '@heroicons/vue/20/solid'
 
@@ -16,9 +17,10 @@ const files = ref<File[]>([]);
 const filesAux = ref<File[]>([]);
 const fileUploadDialogVisible = ref<boolean>(false)
 const file = ref<File>()
+const { isEnglish } = useLanguage()
 
-const dropdownMenuItems = ref([
-  { name: 'Eliminar', icon: TrashIcon, action: 'onDelete'}
+const dropdownMenuItems = computed(() => [
+  { name: isEnglish.value ? 'Delete' : 'Eliminar', icon: TrashIcon, action: 'onDelete'}
 ])
 
 const onAddFileConfirmation = () => {
@@ -54,10 +56,10 @@ function onDelete(file: any) {
   <div class="lg:w-1/2 sm:w-full">
     <div class="flex justify-between items-center">
       <div class="mr-2 mb-2">
-        <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">Documentos</h1>
-        <p class="text-sm text-gray-700">Puede subir archivos tales como documentos o fotos:</p>
+        <h1 class="text-base font-semibold leading-6 text-gray-900 mb-2">{{ isEnglish ? 'Documents' : 'Documentos' }}</h1>
+        <p class="text-sm text-gray-700">{{ isEnglish ? 'You can upload files such as documents or photos:' : 'Puede subir archivos tales como documentos o fotos:' }}</p>
       </div>
-      <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" title="Añadir" @click="onAddFile">
+      <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700" :title="isEnglish ? 'Add' : 'Añadir'" @click="onAddFile">
         <PlusIcon class="h-5 w-5"/>
       </button>
     </div>
@@ -66,9 +68,9 @@ function onDelete(file: any) {
       <table v-show="files.length > 0" class="min-w-full divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="py-3 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Nombre del documento</th>
+            <th scope="col" class="py-3 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Document name' : 'Nombre del documento' }}</th>
             <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900"></th>
-            <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900">Tamaño</th>
+            <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Size' : 'Tamaño' }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
@@ -79,7 +81,7 @@ function onDelete(file: any) {
               <div v-if="file.description" class="font-normal">{{ file.description }}</div>
             </td>
             <td class="whitespace-nowrap px-3 py-3 text-sm text-gray-500">
-              <DropDown v-if="dropdownMenuItems.length > 0" :object="file" :dropdownMenuItems="dropdownMenuItems" title="Acciones" @onDelete="onDelete(file)">
+              <DropDown v-if="dropdownMenuItems.length > 0" :object="file" :dropdownMenuItems="dropdownMenuItems" :title="isEnglish ? 'Actions' : 'Acciones'" @onDelete="onDelete(file)">
                 <EllipsisVerticalIcon class="h-6 w-6 text-red-600 hover:text-red-800"/>
               </DropDown>
             </td>
@@ -94,7 +96,7 @@ function onDelete(file: any) {
           <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
         </div>
         <div class="ml-3 flex-1 md:flex md:justify-between">
-          <p class="text-sm text-blue-700">No ha adjuntado ningún archivo.</p>
+          <p class="text-sm text-blue-700">{{ isEnglish ? 'No files have been attached.' : 'No ha adjuntado ningún archivo.' }}</p>
         </div>
       </div>
     </div>

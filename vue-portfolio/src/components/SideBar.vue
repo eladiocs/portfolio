@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { RouterLink } from 'vue-router'
 import CollapseMenu from '@/components/CollapseMenu.vue'
 import { useRouter } from 'vue-router';
+import { languageKey } from '@/model/language'
 
 import {
   Dialog,
@@ -27,6 +28,14 @@ import {
 
 defineProps(['modelValue'])
 const emit = defineEmits(['update:modelValue'])
+const language = inject(languageKey)
+
+if (!language) {
+  throw new Error('The language provider is missing.')
+}
+
+const isEnglish = computed(() => language.value === 'en')
+const homeLabel = computed(() => isEnglish.value ? 'Home' : 'Inicio')
 
 function closeSidebar() {
   emit('update:modelValue', false)
@@ -39,29 +48,29 @@ router.beforeEach(() => {
 
 const navigation = computed(() => [
   {
-    name: 'COMPONENTES GENÉRICOS',
+    name: isEnglish.value ? 'GENERIC COMPONENTS' : 'COMPONENTES GENÉRICOS',
     children: [
-      { name: 'Colapsables', href: '/collapses', icon: ArchiveBoxIcon, visible: true },
-      { name: 'Calendario', href: '/calendar', icon: CalendarDaysIcon, visible: true },
-      { name: 'Selector de color', href: '/color-selector', icon: Square3Stack3DIcon, visible: true }
+      { name: isEnglish.value ? 'Collapsible panels' : 'Colapsables', href: '/collapses', icon: ArchiveBoxIcon, visible: true },
+      { name: isEnglish.value ? 'Calendar' : 'Calendario', href: '/calendar', icon: CalendarDaysIcon, visible: true },
+      { name: isEnglish.value ? 'Color selector' : 'Selector de color', href: '/color-selector', icon: Square3Stack3DIcon, visible: true }
     ],
     visible: true
   },
   {
-    name: 'COMPONENTES INPUT',
+    name: isEnglish.value ? 'INPUT COMPONENTS' : 'COMPONENTES INPUT',
     children: [
-      { name: 'Rich editor', href: '/rich-editor', icon: LinkIcon, visible: true },
-      { name: 'File uploader', href: '/file-input', icon: FolderPlusIcon, visible: true },
-      { name: 'Dropdown avanzado', href: '/drop-search-add', icon: DocumentMagnifyingGlassIcon, visible: true },
+      { name: isEnglish.value ? 'Rich text editor' : 'Editor de texto enriquecido', href: '/rich-editor', icon: LinkIcon, visible: true },
+      { name: isEnglish.value ? 'File uploader' : 'Cargador de archivos', href: '/file-input', icon: FolderPlusIcon, visible: true },
+      { name: isEnglish.value ? 'Advanced dropdown' : 'Desplegable avanzado', href: '/drop-search-add', icon: DocumentMagnifyingGlassIcon, visible: true },
     ],
     visible: true
   },
   {
-    name: 'COMPONENTES AVANZADOS',
+    name: isEnglish.value ? 'ADVANCED COMPONENTS' : 'COMPONENTES AVANZADOS',
     children: [
-      { name: 'Formularios', href: '/forms', icon: ClipboardDocumentListIcon, visible: true },
-      { name: 'Tabla', href: '/table', icon: TableCellsIcon, visible: true },
-      { name: 'Histórico', href: '/history', icon: NumberedListIcon, visible: false },
+      { name: isEnglish.value ? 'Forms' : 'Formularios', href: '/forms', icon: ClipboardDocumentListIcon, visible: true },
+      { name: isEnglish.value ? 'Table' : 'Tabla', href: '/table', icon: TableCellsIcon, visible: true },
+      { name: isEnglish.value ? 'History' : 'Histórico', href: '/history', icon: NumberedListIcon, visible: false },
     ],
     visible: true
   }
@@ -100,7 +109,7 @@ const navigation = computed(() => [
               leave-to="opacity-0">
               <div class="absolute left-full top-0 flex w-16 justify-center pt-5">
                 <button type="button" class="-m-2.5 p-2.5" @click="closeSidebar">
-                  <span class="sr-only">Cerrar lateral</span>
+                  <span class="sr-only">{{ isEnglish ? 'Close sidebar' : 'Cerrar lateral' }}</span>
                   <XMarkIcon class="h-6 w-6 text-white" aria-hidden="true" />
                 </button>
               </div>
@@ -108,10 +117,10 @@ const navigation = computed(() => [
 
             <!-- Sidebar component, swap this element with another sidebar if you like -->
             <div class="flex grow flex-col gap-y-5 bg-sky-950 pb-4 h-full">
-              <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" aria-label="Navigation">
+              <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" :aria-label="isEnglish ? 'Navigation' : 'Navegación'">
                 <div class="py-6">
                   <RouterLink to="/" class="group -mx-2 flex gap-x-3 rounded-l-md p-2 text-sm font-semibold leading-6 text-gray-100 hover:font-bold">
-                    <HomeIcon class="h-6 w-6 shrink-0" aria-hidden="true" />Inicio
+                    <HomeIcon class="h-6 w-6 shrink-0" aria-hidden="true" />{{ homeLabel }}
                   </RouterLink>
                 </div>
                 <ul role="list" class="flex flex-1 flex-col gap-y-7"> 
@@ -142,10 +151,10 @@ const navigation = computed(() => [
     <div class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
       <!-- Sidebar component, swap this element with another sidebar if you like -->
       <div class="flex grow flex-col gap-y-5 bg-sky-950 pb-4 h-full">
-        <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" aria-label="Navigation">
+        <nav class="flex flex-1 flex-col pl-6 overflow-y-auto overflow-x-hidden" :aria-label="isEnglish ? 'Navigation' : 'Navegación'">
           <div class="py-6">
             <RouterLink to="/" class="group -mx-2 flex gap-x-3 rounded-l-md p-2 text-sm font-semibold leading-6 text-gray-100 hover:font-bold">
-              <HomeIcon class="h-6 w-6 shrink-0" aria-hidden="true" />Inicio
+              <HomeIcon class="h-6 w-6 shrink-0" aria-hidden="true" />{{ homeLabel }}
             </RouterLink>
           </div>
           <ul role="list" class="flex flex-1 flex-col gap-y-7"> 

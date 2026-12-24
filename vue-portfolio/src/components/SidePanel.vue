@@ -5,6 +5,7 @@ import { XMarkIcon } from '@heroicons/vue/20/solid'
 import { ref, watch } from 'vue'
 import type { Component } from 'vue';
 import type { PropType } from 'vue';
+import { useLanguage } from '@/util/use-language'
 
 const props = defineProps({
   modelValue: {
@@ -36,6 +37,7 @@ const props = defineProps({
   },
 })
 const emit = defineEmits(['update:modelValue', 'update:visible', 'onClose'])
+const { isEnglish } = useLanguage()
 
 const forwardedModelValue = ref<Object | null | undefined>(props.modelValue)
 
@@ -82,7 +84,7 @@ function isValidString(str: string | undefined | null): boolean {
                   <component v-if="headerComponent" :is="headerComponent" v-model="forwardedModelValue" ></component>
                 </div>
                 <div class="absolute right-6 top-3 hidden pr-4 pt-4 sm:block">
-                  <button type="button" class="p-1.5" @click="close">
+                  <button type="button" class="p-1.5" :aria-label="isEnglish ? 'Close panel' : 'Cerrar panel'" @click="close">
                     <XMarkIcon class="h-8 w-8" aria-hidden="true" />
                   </button>
                 </div>

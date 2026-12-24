@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import FieldsFilterDropDown from './FieldsFilterDropDown.vue'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { FieldFilter } from '@/model/field-filter'
 import LoadingBarsList from '../components/LoadingBarsList.vue'
 import SearchBarDebounce from '../components/SearchBarDebounce.vue'
 
 import { InformationCircleIcon } from '@heroicons/vue/24/solid'
+import { useLanguage } from '@/util/use-language'
 
 const people = ref<any>([])
 const loading = ref<boolean>(true)
 const searchQuery = ref<string>("")
+const { isEnglish } = useLanguage()
 
 const fields = ref<FieldFilter[]> ([
   {'code': 'job', 'name': 'Profesión', 'selected': true},
@@ -17,6 +19,13 @@ const fields = ref<FieldFilter[]> ([
   {'code': 'email', 'name': 'Email', 'selected': true},
   {'code': 'city', 'name': 'Ciudad', 'selected': true},
 ])
+
+watch(isEnglish, (english) => {
+  const fieldNames = english
+    ? { job: 'Profession', open: 'Looking for work', email: 'Email', city: 'City' }
+    : { job: 'Profesión', open: 'Busca empleo', email: 'Email', city: 'Ciudad' }
+  fields.value = fields.value.map((field) => ({ ...field, name: fieldNames[field.code as keyof typeof fieldNames] }))
+})
 
 const selectedFields = computed(() => {
   return fields.value.filter((field) => { return field.selected }).map(field => field.code)
@@ -61,8 +70,8 @@ fetchData()
 <template>
   <div class="sm:flex sm:items-center">
     <div class="sm:flex-auto">
-      <h1 class="text-base font-semibold leading-6 text-gray-900">Personas</h1>
-      <p class="mt-2 text-sm text-gray-700">Puede seleccionar las columnas que desee mostrar y filtrar por nombre de la persona.</p>
+      <h1 class="text-base font-semibold leading-6 text-gray-900">{{ isEnglish ? 'People' : 'Personas' }}</h1>
+      <p class="mt-2 text-sm text-gray-700">{{ isEnglish ? 'Choose which columns to display and filter by a person’s name.' : 'Puede seleccionar las columnas que desee mostrar y filtrar por nombre de la persona.' }}</p>
     </div>
     <div class="ml-4 mt-4 flex justify-between">
       <SearchBarDebounce @onSearchChange="onSearchChange" />
@@ -77,19 +86,19 @@ fetchData()
             <table class="min-w-full divide-y divide-gray-300">
               <thead>
                 <tr>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Nombre</th>
-                  <th scope="col" v-if="selectedFields.includes('open')" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Busca empleo</th>
-                  <th v-if="selectedFields.includes('job')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Profesión</th>
+                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Name' : 'Nombre' }}</th>
+                  <th scope="col" v-if="selectedFields.includes('open')" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Looking for work' : 'Busca empleo' }}</th>
+                  <th v-if="selectedFields.includes('job')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'Profession' : 'Profesión' }}</th>
                   <th v-if="selectedFields.includes('email')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Email</th>
-                  <th v-if="selectedFields.includes('city')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ciudad</th>
+                  <th v-if="selectedFields.includes('city')" scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ isEnglish ? 'City' : 'Ciudad' }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
                 <tr v-for="person in filteredPeople" :key="person.email">
                   <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">{{ person.name }}</td>
                   <td v-if="selectedFields.includes('open')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                    <div v-if="person.open">Sí</div>
-                    <div v-else>No</div>
+                    <div v-if="person.open">{{ isEnglish ? 'Yes' : 'Sí' }}</div>
+                    <div v-else>{{ isEnglish ? 'No' : 'No' }}</div>
                   </td>
                   <td v-if="selectedFields.includes('job')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.job }}</td>
                   <td v-if="selectedFields.includes('email')" class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.email }}</td>
@@ -107,7 +116,7 @@ fetchData()
                 <InformationCircleIcon class="h-5 w-5 text-blue-400" aria-hidden="true" />
               </div>
               <div class="ml-3 flex-1 md:flex md:justify-between">
-                <p class="text-sm text-blue-700">No se han encontrado personas.</p>
+                <p class="text-sm text-blue-700">{{ isEnglish ? 'No people found.' : 'No se han encontrado personas.' }}</p>
               </div>
             </div>
           </div>

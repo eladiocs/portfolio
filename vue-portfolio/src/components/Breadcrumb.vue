@@ -1,24 +1,41 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useRoute } from 'vue-router'
+import { languageKey } from '@/model/language'
 
 import { ChevronRightIcon, HomeIcon } from '@heroicons/vue/20/solid'
 
 const route = useRoute()
+const language = inject(languageKey)
 
-const routeDisplayNames = computed(() => {  
-  return {
-    "collapses": "Tipos de colapsables",
-    "color-selector": "Selector de color",
-    "rich-editor": "Editor de texto enriquecido",
-    "table": "Tabla con filtrado",
-    "forms": "Formularios",
-    "file-input": "Cargador de archivos",
-    "drop-search-add": "Desplegable con búsqueda y añadido",
-    "calendar": "Calendario",
-    "history": "Histórico de estados"
-  } as Record<string, string>
-})
+if (!language) {
+  throw new Error('The language provider is missing.')
+}
+
+const isEnglish = computed(() => language.value === 'en')
+const routeDisplayNames = computed(() => isEnglish.value
+  ? {
+      collapses: 'Collapsible panels',
+      'color-selector': 'Color selector',
+      'rich-editor': 'Rich text editor',
+      table: 'Filtered table',
+      forms: 'Forms',
+      'file-input': 'File uploader',
+      'drop-search-add': 'Searchable dropdown',
+      calendar: 'Calendar',
+      history: 'Status history',
+    }
+  : {
+      collapses: 'Tipos de colapsables',
+      'color-selector': 'Selector de color',
+      'rich-editor': 'Editor de texto enriquecido',
+      table: 'Tabla con filtrado',
+      forms: 'Formularios',
+      'file-input': 'Cargador de archivos',
+      'drop-search-add': 'Desplegable con búsqueda y añadido',
+      calendar: 'Calendario',
+      history: 'Histórico de estados',
+    })
 
 const crumbs = computed(() => {    
     const fullPath: string = route.fullPath
@@ -31,13 +48,13 @@ const crumbs = computed(() => {
 </script>
 
 <template>
-    <nav class="flex" aria-label="Breadcrumb">
+    <nav class="flex" :aria-label="isEnglish ? 'Breadcrumb' : 'Ruta de navegación'">
     <ol role="list" class="flex items-center space-x-4">
       <li>
         <div>
           <router-link to="/" class="text-sky-950">
             <HomeIcon class="h-5 w-5 flex-shrink-0" aria-hidden="true" />
-            <span class="sr-only">Inicio</span>
+            <span class="sr-only">{{ isEnglish ? 'Home' : 'Inicio' }}</span>
           </router-link>
         </div>
       </li>

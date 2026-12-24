@@ -5,6 +5,9 @@ import { computed } from 'vue'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 import { TableCellsIcon } from '@heroicons/vue/20/solid'
 import { Switch } from '@headlessui/vue'
+import { useLanguage } from '@/util/use-language'
+
+const { isEnglish } = useLanguage()
 
 const props = defineProps({
   modelValue: {
@@ -31,7 +34,7 @@ function OnFieldClick(event: Event, field: FieldFilter) {
   <Menu as="div" class="relative inline-block text-left">
     <div>
       <MenuButton class="flex items-center">
-        <button type="button" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700">     
+        <button type="button" :aria-label="isEnglish ? 'Choose visible columns' : 'Seleccionar columnas visibles'" class="block rounded-md bg-sky-950 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-sky-700">
           <TableCellsIcon class="h-5 w-5" />
         </button>
       </MenuButton>
@@ -40,7 +43,7 @@ function OnFieldClick(event: Event, field: FieldFilter) {
     <transition enter-active-class="transition ease-out duration-100" enter-from-class="transform opacity-0 scale-95" enter-to-class="transform opacity-100 scale-100" leave-active-class="transition ease-in duration-75" leave-from-class="transform opacity-100 scale-100" leave-to-class="transform opacity-0 scale-95">
       <MenuItems class="absolute right-0 z-10 mt-2 w-72 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
         <div class="px-4 py-3 bg-gray-100">
-          <p class="text-sm font-medium text-gray-900">Selecciona los campos a mostrar</p>
+          <p class="text-sm font-medium text-gray-900">{{ isEnglish ? 'Select the fields to display' : 'Selecciona los campos a mostrar' }}</p>
         </div>
         <div class="py-1">
           <MenuItem v-for="(field, index) in fields" :key="index" v-slot="{ active }">

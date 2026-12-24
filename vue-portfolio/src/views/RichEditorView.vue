@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useLanguage } from '@/util/use-language'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
 
@@ -10,15 +11,16 @@ const editorOptions = {
     toolbar: false
   }
 };
+const { isEnglish } = useLanguage()
 
 </script>
 
 <template>
   <div>
     <div>
-      <h1 class="text-base font-semibold leading-6 text-gray-900">Rich editor</h1>
-      <p class="text-sm text-gray-700 mt-2 mb-4">Puede introducir texto formateado, listas, enlaces, fotos o inlcuso vídeos:</p>
-      <QuillEditor v-model:content="bedaInfoContent" contentType="html" placeholder="Escribe aquí"
+      <h1 class="text-base font-semibold leading-6 text-gray-900">{{ isEnglish ? 'Rich text editor' : 'Editor de texto enriquecido' }}</h1>
+      <p class="text-sm text-gray-700 mt-2 mb-4">{{ isEnglish ? 'You can enter formatted text, lists, links, images or even videos:' : 'Puede introducir texto formateado, listas, enlaces, fotos o incluso vídeos:' }}</p>
+      <QuillEditor v-model:content="bedaInfoContent" contentType="html" :placeholder="isEnglish ? 'Write here' : 'Escribe aquí'"
         :toolbar="[
           ['bold', 'italic', 'underline', { 'color': [] }],
           ['blockquote', 'link'],
@@ -30,7 +32,7 @@ const editorOptions = {
         ]"/>
     </div>
     <div class="mt-4">
-      <h1 class="font-semibold text-base text-gray-900">Resultado:</h1>
+      <h1 class="font-semibold text-base text-gray-900">{{ isEnglish ? 'Result:' : 'Resultado:' }}</h1>
       <div class="-ml-3.5">
         <QuillEditor v-model:content="bedaInfoContent" contentType="html" :disabled="true" :readOnly="true" :options="editorOptions"/>
       </div>

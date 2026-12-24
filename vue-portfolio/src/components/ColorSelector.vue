@@ -4,6 +4,7 @@ import { Listbox, ListboxButton, ListboxLabel, ListboxOption, ListboxOptions } f
 import { ChevronDownIcon } from '@heroicons/vue/20/solid'
 import type { PropType } from 'vue';
 import type { Color } from '@/model/color'
+import { useLanguage } from '@/util/use-language'
 
 const props = defineProps({
   modelValue: {
@@ -12,6 +13,7 @@ const props = defineProps({
     default: () => ({})
   },
 })
+const { isEnglish } = useLanguage()
 
 const colors = [
   { name: 'black', color:'bg-black', textColor:'text-white' },
@@ -294,7 +296,7 @@ const selected = computed({
 
 <template>
   <Listbox as="div" v-model="selected">
-    <ListboxLabel class="block text-base font-semibold leading-6 text-gray-900 mb-2">Seleccione un color</ListboxLabel>
+    <ListboxLabel class="block text-base font-semibold leading-6 text-gray-900 mb-2">{{ isEnglish ? 'Select a color' : 'Seleccione un color' }}</ListboxLabel>
     <div class="relative">
       <ListboxButton :class="selected.color" class="disabled:bg-slate-50 min-h-[2.25rem] relative w-full cursor-default rounded-md text-sm sm:leading-6 text-left shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-gray-800">
         <div :class="selected.textColor" class="inline-flex items-center gap-x-1.5 rounded-l-md px-3 py-[0.375rem] shadow-sm">
